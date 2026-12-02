@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1596</title>
+<title>Conjuntos · 1597</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11470,6 +11470,13 @@ body.no-tudo #nuvem-barra button, body.no-tudo #nuvem-barra .nb-galho { color: #
   border-radius: 999px; border: 1px solid rgba(224,168,0,.75); background: rgba(27,31,58,.92); color: #ffe7b0; font: 700 11px/1 var(--font-mono); cursor: pointer;
   box-shadow: 0 0 10px rgba(255,200,110,.25); transition: box-shadow .2s, max-width .25s; }
 #usr-canto[hidden] { display: none; }
+#btn-app-menu.usr-av-bt { border-radius: 50%; overflow: hidden; padding: 0; font: 700 13px/1 var(--font-mono); color: #1b1f3a; border: 1.5px solid rgba(224,168,0,.85);
+  background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); box-shadow: 0 0 10px rgba(255,200,110,.35); }
+#btn-app-menu.usr-av-bt:hover { color: #1b1f3a; box-shadow: 0 0 16px rgba(255,200,110,.6); }
+#btn-app-menu.usr-av-bt img { width: 100%; height: 100%; object-fit: cover; }
+body > #db-tools #btn-app-menu.usr-av-bt { width: 22px; height: 22px; opacity: 1; font-size: 11px; }
+body.theme-light #btn-app-menu.usr-av-bt, body.theme-light #btn-app-menu.usr-av-bt:hover, body #btn-app-menu.usr-av-bt, #btn-app-menu.usr-av-bt:hover { color: #1b1f3a; background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); }
+#btn-app-menu.usr-av-bt.alheio { border-color: rgba(140,170,255,.95); box-shadow: 0 0 0 2px rgba(140,170,255,.35), 0 0 10px rgba(140,170,255,.35); }
 #usr-menu .um-quem { display: flex; align-items: center; gap: 8px; }
 #usr-menu .uc-av { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font: 700 14px/1 var(--font-mono); color: #1b1f3a;
   background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); box-shadow: 0 0 10px rgba(255,200,110,.35); }
@@ -53839,16 +53846,19 @@ setInterval(() => { if (_nuvem.ativo && !document.body.classList.contains('usr-o
 // fix 1595 — o USUÁRIO é o nível acima do Tudo: no canto de cima à esquerda, antes de tudo, o perfil de quem é a árvore
 // (avatar + nome; dourado = a sua, azul = de outra pessoa, «só leitura»). Clique sobe para os usuários.
 function nuvemCanto() {
-  let c = document.getElementById('usr-canto'); const a = _nuvem.ativo ? _nuvem.arvore : null;
-  if (!a) { if (c) c.hidden = true; return; }
-  if (!c) { c = document.createElement('button'); c.type = 'button'; c.id = 'usr-canto'; document.body.appendChild(c);
-    c.addEventListener('click', e => { e.stopPropagation(); nuvemUsuarios(); }); }
-  const sig = a.id + '|' + a.nome + '|' + a.foto + '|' + _nuvem.soLeitura;
-  c.hidden = false; if (c._sig === sig) return; c._sig = sig;
-  c.classList.toggle('alheio', !!_nuvem.soLeitura);
-  c.title = (_nuvem.soLeitura ? 'perfil de ' + a.nome + ' — só leitura' : 'seu perfil') + ' · clique para ver os usuários';
-  c.innerHTML = '<span class="uc-av">' + (a.foto ? '<img src="' + nuvemEsc(a.foto) + '" alt="">' : nuvemEsc(String(a.nome || '?').trim().charAt(0).toUpperCase())) + '</span>'
-    + '<span class="uc-nome">' + nuvemEsc(a.nome) + '</span>' + (_nuvem.soLeitura ? '<span class="uc-so">só leitura</span>' : '');
+  // fix 1597: o perfil fica SÓ no canto de cima à direita — o próprio botão do menu (⋯) vira o avatar de quem está logado
+  const bt = document.getElementById('btn-app-menu');
+  if (bt) {
+    const eu = _nuvem.ativo && _nuvem.eu ? ((_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id) || { nome: _nuvem.eu.email }) : null;
+    const sigB = eu ? [eu.nome, eu.foto, _nuvem.soLeitura, _nuvem.arvore && _nuvem.arvore.nome].join('|') : '';
+    if (bt._sigU !== sigB) { bt._sigU = sigB;
+      if (!bt._orig) bt._orig = { html: bt.innerHTML, title: bt.title };
+      bt.classList.toggle('usr-av-bt', !!eu); bt.classList.toggle('alheio', !!(eu && _nuvem.soLeitura));
+      if (eu) { bt.innerHTML = eu.foto ? '<img src="' + nuvemEsc(eu.foto) + '" alt="">' : nuvemEsc(String(eu.nome || '?').trim().charAt(0).toUpperCase());
+        bt.title = eu.nome + (_nuvem.arvore ? (_nuvem.soLeitura ? ' · vendo a árvore de ' + _nuvem.arvore.nome + ' (só leitura)' : ' · na sua árvore') : '') + ' — perfil, usuários, banco e configurações'; }
+      else { bt.innerHTML = bt._orig.html; bt.title = bt._orig.title; } }
+  }
+  const c0 = document.getElementById('usr-canto'); if (c0) c0.hidden = true;
 }
 // fix 1596 — MENU DO USUÁRIO no ⋯ (acima do banco de dados): quem está logado, perfil (nome e foto), de quem é a árvore
 // aberta, minha árvore, usuários, convidar, copiar/colar galho, baixar a árvore, trazer arquivo, sair.
