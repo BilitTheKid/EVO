@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1594</title>
+<title>Conjuntos · 1595</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11465,6 +11465,20 @@ body.nuvem-on #fx-frase .fxf-parte { max-width: 260px; }   /* fix 1593: a barra 
 #nuvem-barra .nb-galho { border: 1px dashed rgba(90,114,214,.7); cursor: default; }
 #nuvem-barra .nb-x { border: 0; background: none; padding: 0 4px; opacity: .6; color: inherit; }
 body.no-tudo #nuvem-barra button, body.no-tudo #nuvem-barra .nb-galho { color: #ffe7b0; }
+#usr-canto { position: fixed; top: 4px; left: 6px; z-index: 9650; display: inline-flex; align-items: center; gap: 5px; max-width: 96px; height: 22px; padding: 0 7px 0 2px;
+  border-radius: 999px; border: 1px solid rgba(224,168,0,.75); background: rgba(27,31,58,.92); color: #ffe7b0; font: 700 11px/1 var(--font-mono); cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,200,110,.25); transition: box-shadow .2s, max-width .25s; }
+#usr-canto[hidden] { display: none; }
+#usr-canto:hover { box-shadow: 0 0 16px rgba(255,200,110,.55); max-width: 240px; z-index: 9660; }
+#usr-canto .uc-av { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-size: 10px; color: #1b1f3a;
+  background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); }
+#usr-canto .uc-av img { width: 100%; height: 100%; object-fit: cover; }
+#usr-canto .uc-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#usr-canto .uc-so { font-weight: 500; opacity: .75; white-space: nowrap; }
+#usr-canto.alheio { border-color: rgba(140,170,255,.8); color: #dbe4ff; box-shadow: 0 0 10px rgba(140,170,255,.3); }
+#usr-canto.alheio .uc-av { background: radial-gradient(circle at 40% 35%, #f0f4ff, #9fb6ff 55%, #5a72d6); }
+#usr-canto:not(:hover) .uc-so { display: none; }
+body.usr-on #usr-canto { display: none; }
 </style>
 </head>
 <body>
@@ -53792,9 +53806,10 @@ function nuvemBarra(forca) {
   const X = cur(), a = _nuvem.arvore;
   const sig = [a && a.id, X && X.id, _nuvem.galho && _nuvem.galho.id, _nuvem.soLeitura, (stack[0].children || []).length].join('|');
   if (!forca && b._sig === sig) return; b._sig = sig;
-  if (!a) { b.innerHTML = ''; return; }
+  if (!a) { b.innerHTML = ''; nuvemCanto(); return; }
   const nomeX = X ? (X.isEverything ? 'Tudo' : (X.name || X.id)) : '';
-  let h = '<button type="button" class="nb-dono" data-n="usr" title="usuários (o nível acima do Tudo)">⤴ ' + nuvemEsc(a.nome) + (_nuvem.soLeitura ? ' <i>só leitura</i>' : '') + '</button>';
+  nuvemCanto();
+  let h = '';
   if (_nuvem.soLeitura) h += '<button type="button" class="nb-acao" data-n="copia" title="copiar «' + nuvemEsc(nomeX) + '» com tudo o que tem dentro, para colar na sua árvore">⧉ copiar</button>';
   if (!_nuvem.soLeitura && !(stack[0].children || []).length) h += '<button type="button" class="nb-acao" data-n="traz" title="trazer um BANCO.csv.gz do computador para a sua árvore">⇪ trazer arquivo</button>';
   if (_nuvem.galho) h += _nuvem.soLeitura
@@ -53804,9 +53819,23 @@ function nuvemBarra(forca) {
 }
 setInterval(() => { if (_nuvem.ativo && !document.body.classList.contains('usr-on')) { const b = document.getElementById('nuvem-barra'), naTudo = document.body.classList.contains('no-tudo');
   nuvemBarra(!b || naTudo !== (b.parentNode && b.parentNode.id === 'db-tools')); } }, 400);
+// fix 1595 — o USUÁRIO é o nível acima do Tudo: no canto de cima à esquerda, antes de tudo, o perfil de quem é a árvore
+// (avatar + nome; dourado = a sua, azul = de outra pessoa, «só leitura»). Clique sobe para os usuários.
+function nuvemCanto() {
+  let c = document.getElementById('usr-canto'); const a = _nuvem.ativo ? _nuvem.arvore : null;
+  if (!a) { if (c) c.hidden = true; return; }
+  if (!c) { c = document.createElement('button'); c.type = 'button'; c.id = 'usr-canto'; document.body.appendChild(c);
+    c.addEventListener('click', e => { e.stopPropagation(); nuvemUsuarios(); }); }
+  const sig = a.id + '|' + a.nome + '|' + a.foto + '|' + _nuvem.soLeitura;
+  c.hidden = false; if (c._sig === sig) return; c._sig = sig;
+  c.classList.toggle('alheio', !!_nuvem.soLeitura);
+  c.title = (_nuvem.soLeitura ? 'perfil de ' + a.nome + ' — só leitura' : 'seu perfil') + ' · clique para ver os usuários';
+  c.innerHTML = '<span class="uc-av">' + (a.foto ? '<img src="' + nuvemEsc(a.foto) + '" alt="">' : nuvemEsc(String(a.nome || '?').trim().charAt(0).toUpperCase())) + '</span>'
+    + '<span class="uc-nome">' + nuvemEsc(a.nome) + '</span>' + (_nuvem.soLeitura ? '<span class="uc-so">só leitura</span>' : '');
+}
 // ── início ────────────────────────────────────────────────────────────
 function nuvemModoLocal() {
-  _nuvem.ativo = false; document.body.classList.remove('nuvem-on'); nuvemFechaTelas(); document.body.classList.remove('arvore-alheia');
+  _nuvem.ativo = false; document.body.classList.remove('nuvem-on'); nuvemFechaTelas(); nuvemCanto(); document.body.classList.remove('arvore-alheia');
   const b = document.getElementById('nuvem-barra'); if (b) b.remove();
   reconnectDb();
 }
