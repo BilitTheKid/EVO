@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1593</title>
+<title>Conjuntos · 1594</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11422,6 +11422,10 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-conteudo { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 70px 20px 110px; box-sizing: border-box; }
 .usr-titulo { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-size: 13px; letter-spacing: .5em; text-transform: uppercase; color: rgba(220,225,255,.35); }
 .usr-form { display: flex; flex-direction: column; gap: 10px; width: min(320px, 86vw); }
+.usr-google { display: flex; align-items: center; justify-content: center; gap: 10px; border-color: rgba(220,225,255,.5); background: rgba(255,255,255,.92); color: #1f2340; box-shadow: none; }
+.usr-google:hover { background: #fff; box-shadow: 0 0 22px rgba(220,225,255,.35); }
+.usr-google b { font: 800 17px/1 Arial, sans-serif; background: conic-gradient(from -40deg, #ea4335 0 25%, #fbbc05 0 45%, #34a853 0 70%, #4285f4 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.usr-ou { text-align: center; font-size: 11px; color: rgba(220,225,255,.4); }
 .usr-form input, .usr-convida input { padding: 10px 14px; border-radius: 999px; border: 1.5px solid rgba(220,225,255,.25); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: 14px; outline: none; }
 .usr-form input:focus, .usr-convida input:focus { border-color: rgba(255,214,122,.7); }
 .usr-bt { padding: 10px 22px; border-radius: 999px; border: 1.5px solid rgba(255,214,122,.55); background: rgba(255,214,122,.10); color: #ffe7b0; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .04em; cursor: pointer; box-shadow: 0 0 18px rgba(255,200,110,.18); transition: background .2s, box-shadow .2s; }
@@ -53607,6 +53611,7 @@ function nuvemEntraTela(msg, criar) {
   const t = nuvemTela('usr-entra',
     '<div class="usr-titulo">Conjuntos</div>'
     + '<form class="usr-form" autocomplete="on">'
+    + '<button type="button" class="usr-bt usr-google" data-ir="google"><b>G</b> entrar com Google</button><div class="usr-ou">ou</div>'
     + (criar ? '<input name="nome" placeholder="seu nome" autocomplete="name" required>' : '')
     + '<input name="email" type="email" placeholder="email" autocomplete="email" required>'
     + '<input name="senha" type="password" placeholder="senha" autocomplete="' + (criar ? 'new-password' : 'current-password') + '" minlength="6" required>'
@@ -53618,6 +53623,10 @@ function nuvemEntraTela(msg, criar) {
   const f = t.querySelector('form'), m = t.querySelector('.usr-msg');
   t.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => {
     if (b.dataset.ir === 'local') { nuvemModoLocal(); return; }
+    if (b.dataset.ir === 'google') {   // fix 1594: login com o Google (o convite vale igual: o gatilho recusa email não convidado)
+      _nuvem.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } })
+        .then(({ error }) => { if (error) { const m = t.querySelector('.usr-msg'); if (m) m.textContent = error.message; } });
+      return; }
     nuvemEntraTela('', b.dataset.ir === 'criar'); });
   f.onsubmit = async e => {
     e.preventDefault(); const d = new FormData(f), bt = f.querySelector('.usr-bt'); bt.disabled = true; m.textContent = '…';
@@ -53807,8 +53816,14 @@ async function nuvemInicia() {
   try {
     const lib = await nuvemLib();
     _nuvem.sb = lib.createClient(NUVEM_URL, NUVEM_CHAVE, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'conjuntos-nuvem' } });
-    const { data } = await _nuvem.sb.auth.getSession();
-    if (data && data.session) await nuvemDepoisDeEntrar(); else nuvemEntraTela();
+    // fix 1594: voltando do Google com erro (ex.: email não convidado), o motivo vem no endereço
+    const volta = new URLSearchParams((location.hash || '').replace(/^#/, '') + '&' + (location.search || '').replace(/^\?/, ''));
+    const erro = volta.get('error_description') || volta.get('error');
+    let { data } = await _nuvem.sb.auth.getSession();   // o cliente lê o token do endereço sozinho; só depois o endereço é limpo
+    if (!(data && data.session) && volta.get('code')) { try { await _nuvem.sb.auth.exchangeCodeForSession(volta.get('code')); ({ data } = await _nuvem.sb.auth.getSession()); } catch (e) {} }
+    if (erro || volta.get('code') || volta.get('access_token')) history.replaceState(null, '', location.pathname);
+    if (data && data.session) await nuvemDepoisDeEntrar();
+    else nuvemEntraTela(erro ? (/database error|saving new user|convidado/i.test(erro) ? 'Esse email do Google ainda não foi convidado.' : erro) : '');
   } catch (e) {
     console.warn('nuvem', e);
     nuvemEntraTela('Sem conexão com o servidor. Dá para abrir o arquivo do computador.');
