@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1595</title>
+<title>Conjuntos · 1596</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -2212,6 +2212,7 @@ body:not(.tl-zoom-aberto) #timeline.tl-dens-min-on:not(:hover):not(.tl-foco-vis)
   display: none; flex-direction: column; gap: 8px;
 }
 #app-menu-panel.open { display: flex; }
+body.nuvem-on #app-menu-panel { max-height: calc(100vh - 56px); overflow-y: auto; }   /* fix 1596: com o menu do usuário o painel pode passar da tela */
 .menu-sec { display: flex; flex-direction: column; gap: 6px; }
 .menu-sep { height: 1px; background: rgba(255,255,255,.08); margin: 2px 0; }
 .menu-item {
@@ -11469,6 +11470,20 @@ body.no-tudo #nuvem-barra button, body.no-tudo #nuvem-barra .nb-galho { color: #
   border-radius: 999px; border: 1px solid rgba(224,168,0,.75); background: rgba(27,31,58,.92); color: #ffe7b0; font: 700 11px/1 var(--font-mono); cursor: pointer;
   box-shadow: 0 0 10px rgba(255,200,110,.25); transition: box-shadow .2s, max-width .25s; }
 #usr-canto[hidden] { display: none; }
+#usr-menu .um-quem { display: flex; align-items: center; gap: 8px; }
+#usr-menu .uc-av { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font: 700 14px/1 var(--font-mono); color: #1b1f3a;
+  background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); box-shadow: 0 0 10px rgba(255,200,110,.35); }
+#usr-menu .uc-av img { width: 100%; height: 100%; object-fit: cover; }
+#usr-menu .um-txt { display: flex; flex-direction: column; min-width: 0; font-family: var(--font-mono); }
+#usr-menu .um-txt b { font-size: 13px; color: var(--text); }
+#usr-menu .um-txt i { font-style: normal; font-size: 10px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#usr-menu .um-form { display: flex; flex-direction: column; gap: 5px; padding: 2px 0 4px 24px; }
+#usr-menu .um-form[hidden] { display: none; }
+#usr-menu .um-form input { font: 11px var(--font-mono); color: var(--text); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 5px 7px; outline: none; }
+#usr-menu .um-form input:focus { border-color: rgba(124,106,247,.5); }
+#usr-menu .um-ok { justify-content: center; }
+#usr-menu .um-msg { font: 10px var(--font-mono); color: var(--accent); min-height: 0; }
+#usr-menu .um-msg:empty { display: none; }
 #usr-canto:hover { box-shadow: 0 0 16px rgba(255,200,110,.55); max-width: 240px; z-index: 9660; }
 #usr-canto .uc-av { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-size: 10px; color: #1b1f3a;
   background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); }
@@ -11582,6 +11597,8 @@ body.usr-on #usr-canto { display: none; }
         </button>
         <button id="btn-app-menu" title="Banco de dados e configurações">⋯</button>
         <div id="app-menu-panel">
+          <div class="menu-sec" id="usr-menu" hidden></div>
+          <div class="menu-sep" id="usr-menu-sep" hidden></div>
           <div class="menu-sec">
             <div class="settings-title">banco de dados (.csv)</div>
             <div id="db-status" class="db-status"><span class="db-dot" style="color:#9a9aa4">○</span> não conectado</div>
@@ -53833,6 +53850,76 @@ function nuvemCanto() {
   c.innerHTML = '<span class="uc-av">' + (a.foto ? '<img src="' + nuvemEsc(a.foto) + '" alt="">' : nuvemEsc(String(a.nome || '?').trim().charAt(0).toUpperCase())) + '</span>'
     + '<span class="uc-nome">' + nuvemEsc(a.nome) + '</span>' + (_nuvem.soLeitura ? '<span class="uc-so">só leitura</span>' : '');
 }
+// fix 1596 — MENU DO USUÁRIO no ⋯ (acima do banco de dados): quem está logado, perfil (nome e foto), de quem é a árvore
+// aberta, minha árvore, usuários, convidar, copiar/colar galho, baixar a árvore, trazer arquivo, sair.
+function nuvemMenu() {
+  const m = document.getElementById('usr-menu'), sep = document.getElementById('usr-menu-sep'); if (!m) return;
+  const ok = _nuvem.ativo && _nuvem.eu; m.hidden = sep.hidden = !ok; if (!ok) { m.innerHTML = ''; return; }
+  const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id) || { nome: _nuvem.eu.email, foto: null };
+  const a = _nuvem.arvore, X = cur(), nomeX = X ? (X.isEverything ? 'Tudo' : (X.name || X.id)) : '';
+  const it = (n, ic, txt, tit) => '<button type="button" class="menu-item" data-um="' + n + '"' + (tit ? ' title="' + nuvemEsc(tit) + '"' : '') + '><span class="mi-ic">' + ic + '</span> ' + txt + '</button>';
+  let h = '<div class="settings-title">usuário</div>'
+    + '<div class="um-quem"><span class="uc-av">' + (eu.foto ? '<img src="' + nuvemEsc(eu.foto) + '" alt="">' : nuvemEsc(String(eu.nome || '?').charAt(0).toUpperCase())) + '</span>'
+    + '<span class="um-txt"><b>' + nuvemEsc(eu.nome) + '</b><i>' + nuvemEsc(_nuvem.eu.email || '') + '</i></span></div>';
+  if (a) h += '<div class="db-status">' + (_nuvem.soLeitura ? '○ vendo a árvore de <b>' + nuvemEsc(a.nome) + '</b> — só leitura' : '● na sua árvore')
+    + (a.arvore_bytes ? ' · ' + nuvemTamanho(a.arvore_bytes) + ' · ' + nuvemQuando(a.arvore_gravada) : '') + '</div>';
+  h += it('perfil', '✎', 'Meu perfil (nome e foto)')
+    + '<form class="um-form" data-f="perfil" hidden><input name="nome" placeholder="nome" value="' + nuvemEsc(eu.nome || '') + '" required><input name="foto" placeholder="link da foto (opcional)" value="' + nuvemEsc(eu.foto || '') + '"><button class="menu-item um-ok" type="submit">salvar</button></form>';
+  if (_nuvem.soLeitura || !a) h += it('minha', '🌳', 'Abrir a minha árvore');
+  h += it('usr', '👥', 'Usuários', 'o nível acima do Tudo: todos os perfis');
+  h += it('convida', '✉', 'Convidar um amigo')
+    + '<form class="um-form" data-f="convida" hidden><input name="email" type="email" placeholder="email do amigo" required><button class="menu-item um-ok" type="submit">convidar</button></form>';
+  if (_nuvem.soLeitura && X) h += it('copia', '⧉', 'Copiar «' + nuvemEsc(nomeX) + '» para a minha árvore');
+  if (_nuvem.galho && !_nuvem.soLeitura) h += it('cola', '📋', 'Colar «' + nuvemEsc(_nuvem.galho.nome) + '» aqui', 'dentro de «' + nomeX + '»') + it('larga', '✕', 'Esquecer o galho copiado');
+  else if (_nuvem.galho) h += '<div class="db-status">⧉ copiado: ' + nuvemEsc(_nuvem.galho.nome) + ' — abra a sua árvore para colar</div>';
+  if (a) h += it('baixa', '⬇', (_nuvem.soLeitura ? 'Baixar esta árvore' : 'Baixar a minha árvore') + ' (BANCO.csv.gz)');
+  if (a && !_nuvem.soLeitura) h += it('traz', '⇪', 'Trazer um BANCO.csv.gz', 'substitui a sua árvore inteira pelo arquivo escolhido');
+  h += it('sair', '⎋', 'Sair') + '<div class="um-msg"></div>';
+  m.innerHTML = h;
+}
+async function nuvemMenuAcao(n, el) {
+  const m = document.getElementById('usr-menu'), msg = t => { const x = m.querySelector('.um-msg'); if (x) x.textContent = t || ''; };
+  const fecha = () => { const p = document.getElementById('app-menu-panel'); if (p) p.classList.remove('open'); };
+  if (n === 'perfil' || n === 'convida') { const f = m.querySelector('[data-f="' + n + '"]'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); return; }
+  if (n === 'usr') { fecha(); nuvemUsuarios(); return; }
+  if (n === 'minha') { fecha(); const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (eu) nuvemAbre(eu); else nuvemUsuarios(); return; }
+  if (n === 'copia') { nuvemCopia(); nuvemMenu(); msg('copiado — abra a sua árvore e cole onde quiser'); return; }
+  if (n === 'cola') { fecha(); nuvemCola(); return; }
+  if (n === 'larga') { _nuvem.galho = null; nuvemBarra(true); nuvemMenu(); return; }
+  if (n === 'traz') { fecha(); nuvemTraz(); return; }
+  if (n === 'sair') { fecha(); await nuvemDescarrega(); await _nuvem.sb.auth.signOut(); _nuvem.eu = null; _nuvem.arvore = null; nuvemCanto(); nuvemEntraTela(); return; }
+  if (n === 'baixa') {
+    msg('preparando…');
+    try {
+      if (nuvemMinha()) await nuvemDescarrega();
+      const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemCaminho(_nuvem.arvore.id));
+      if (error) throw error;
+      const u = URL.createObjectURL(data), l = document.createElement('a'); l.href = u; l.download = 'BANCO.csv.gz'; document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 4000); msg('');
+    } catch (e) { msg('não consegui baixar: ' + (e && e.message || e)); }
+  }
+}
+(function nuvemMenuLiga() {
+  const m = document.getElementById('usr-menu'), bt = document.getElementById('btn-app-menu'); if (!m || !bt) return;
+  bt.addEventListener('click', () => nuvemMenu(), true);
+  m.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-um]'); if (b) nuvemMenuAcao(b.dataset.um, b); });   // o menu do usuário fecha só quando a ação pede
+  m.addEventListener('submit', async e => {
+    e.preventDefault(); e.stopPropagation(); const f = e.target, d = new FormData(f), msg = t => { const x = m.querySelector('.um-msg'); if (x) x.textContent = t; };
+    if (f.dataset.f === 'perfil') {
+      const v = { nome: String(d.get('nome') || '').trim(), foto: String(d.get('foto') || '').trim() || null }; if (!v.nome) return;
+      const { error } = await _nuvem.sb.from('perfis').update(v).eq('id', _nuvem.eu.id);
+      if (error) { msg(error.message); return; }
+      (_nuvem.perfis || []).forEach(p => { if (p.id === _nuvem.eu.id) Object.assign(p, v); });
+      if (_nuvem.arvore && _nuvem.arvore.id === _nuvem.eu.id) Object.assign(_nuvem.arvore, v);
+      const c = document.getElementById('usr-canto'); if (c) c._sig = null; nuvemCanto(); nuvemMenu(); msg('perfil salvo');
+    } else if (f.dataset.f === 'convida') {
+      const em = String(d.get('email') || '').trim().toLowerCase();
+      const { error } = await _nuvem.sb.from('convidados').insert({ email: em });
+      msg(error ? (/duplicate/i.test(error.message) ? 'já estava convidado' : error.message) : 'convidado: ' + em); if (!error) f.reset();
+    }
+  });
+  m.addEventListener('keydown', e => e.stopPropagation());
+})();
 // ── início ────────────────────────────────────────────────────────────
 function nuvemModoLocal() {
   _nuvem.ativo = false; document.body.classList.remove('nuvem-on'); nuvemFechaTelas(); nuvemCanto(); document.body.classList.remove('arvore-alheia');
