@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1599</title>
+<title>Conjuntos · 1600</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11435,6 +11435,17 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-link { background: none; border: 0; color: #bcd0ff; font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .usr-link.fraco { color: rgba(220,225,255,.4); font-size: 11.5px; }
 .usr-ok { padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(74,222,128,.7); background: rgba(74,222,128,.14); color: #bbf7d0; font-size: 14px; font-weight: 700; box-shadow: 0 0 22px rgba(74,222,128,.25); }
+.ui-cx { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 680px; text-align: center; }
+.ui-p { font-size: 22px; line-height: 1.5; color: #e6e8ff; opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
+.ui-p.in { opacity: 1; transform: none; }
+.ui-p b { color: #ffe7b0; font-weight: 700; }
+.ui-cam { display: block; margin: 16px 0; font-size: 13px; line-height: 1.6; color: rgba(220,225,255,.6); }
+.ui-ns { min-height: 1.3em; font-size: 13.5px; font-style: italic; color: #bcd0ff; }
+.ui-bts { display: flex; gap: 18px; align-items: center; min-height: 44px; }
+.ui-pontos { display: flex; gap: 8px; }
+.ui-pontos i { width: 7px; height: 7px; border-radius: 50%; background: rgba(220,225,255,.18); }
+.ui-pontos i.f { background: rgba(255,214,122,.7); }
+.ui-pontos i.a { background: #ffd37a; box-shadow: 0 0 10px rgba(255,200,110,.7); }
 .usr-msg { min-height: 1.2em; font-size: 12.5px; color: #ffd0a0; text-align: center; }
 .usr-estrelas { display: flex; flex-wrap: wrap; justify-content: center; gap: 46px; max-width: 1100px; }
 .usr-estrela { display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 6px; border-radius: 18px; transition: transform .2s; }
@@ -53655,11 +53666,11 @@ function nuvemTela(id, html) {
   if (!t) { t = document.createElement('div'); t.id = id; t.className = 'usr-tela'; t.innerHTML = '<canvas></canvas><div class="usr-conteudo"></div>'; document.body.appendChild(t); }
   nuvemFundo(t.querySelector('canvas'));
   t.querySelector('.usr-conteudo').innerHTML = html;
-  ['usr-entra', 'usr-ceu'].forEach(k => { const o = document.getElementById(k); if (o) o.hidden = k !== id; });
+  ['usr-entra', 'usr-ceu', 'usr-intro'].forEach(k => { const o = document.getElementById(k); if (o) o.hidden = k !== id; });
   document.body.classList.add('usr-on');
   return t;
 }
-function nuvemFechaTelas() { ['usr-entra', 'usr-ceu'].forEach(k => { const o = document.getElementById(k); if (o) o.hidden = true; }); document.body.classList.remove('usr-on'); }
+function nuvemFechaTelas() { ['usr-entra', 'usr-ceu', 'usr-intro'].forEach(k => { const o = document.getElementById(k); if (o) o.hidden = true; }); document.body.classList.remove('usr-on'); }
 function nuvemFundo(cv) {
   const W = innerWidth, H = innerHeight, dpr = devicePixelRatio || 1;
   if (cv._w === W && cv._h === H) return; cv._w = W; cv._h = H;
@@ -53741,7 +53752,7 @@ async function nuvemUsuarios() {
     const { error } = await _nuvem.sb.from('convidados').insert({ email: em });
     m.textContent = error ? (/duplicate/i.test(error.message) ? 'já estava convidado' : error.message) : 'convidado — mande o site para ele e peça para criar a conta com esse email';
     if (!error) fc.reset(); };
-  const { data, error } = await _nuvem.sb.from('perfis').select('id, nome, foto, nasce, arvore_bytes, arvore_gravada').order('nasce');
+  const { data, error } = await _nuvem.sb.from('perfis').select('id, nome, foto, nasce, arvore_bytes, arvore_gravada, pessoa').order('nasce');
   const box = t.querySelector('.usr-estrelas');
   if (error) { box.innerHTML = '<div class="usr-msg">' + nuvemEsc(error.message) + '</div>'; return; }
   _nuvem.perfis = data || [];
@@ -53775,6 +53786,7 @@ async function nuvemAbre(p, bt) {
     _bancoAberto = true;
     updateDbStatus(_nuvem.soLeitura ? 'nuvem-leitura' : 'nuvem-ok');
     nuvemBarra(true);
+    if (!_nuvem.soLeitura) nuvemGaranteEu().then(nuvemIntroTalvez).catch(e => console.warn('pessoa do usuário', e));   // fix 1600
   } catch (e) {
     console.warn('abrir árvore', e);
     if (bt) { bt.classList.remove('abrindo'); bt.querySelector('.usr-info').textContent = 'não abriu: ' + (e && e.message || e); }
@@ -53909,7 +53921,9 @@ function nuvemMenu() {
   h += it('perfil', '✎', 'Meu perfil (nome e foto)')
     + '<form class="um-form" data-f="perfil" hidden><input name="nome" placeholder="nome" value="' + nuvemEsc(eu.nome || '') + '" required><input name="foto" placeholder="link da foto (opcional)" value="' + nuvemEsc(eu.foto || '') + '"><button class="menu-item um-ok" type="submit">salvar</button></form>';
   if (_nuvem.soLeitura || !a) h += it('minha', '🌳', 'Abrir a minha árvore');
+  else if (eu.pessoa) h += it('eu', '👤', 'Eu na árvore', eu.pessoa);   // fix 1600
   h += it('usr', '👥', 'Usuários', 'o nível acima do Tudo: todos os perfis');
+  if (a && !_nuvem.soLeitura) h += it('intro', '✦', 'Rever a apresentação');
   h += it('convida', '✉', 'Convidar um amigo')
     + '<form class="um-form" data-f="convida" hidden><input name="email" type="email" placeholder="email do amigo" required><button class="menu-item um-ok" type="submit">convidar</button></form>';
   if (_nuvem.soLeitura && X) h += it('copia', '⧉', 'Copiar «' + nuvemEsc(nomeX) + '» para a minha árvore');
@@ -53925,6 +53939,8 @@ async function nuvemMenuAcao(n, el) {
   const fecha = () => { const p = document.getElementById('app-menu-panel'); if (p) p.classList.remove('open'); };
   if (n === 'perfil' || n === 'convida') { const f = m.querySelector('[data-f="' + n + '"]'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('input').focus(); return; }
   if (n === 'usr') { fecha(); nuvemUsuarios(); return; }
+  if (n === 'eu') { fecha(); nuvemIrEu(); return; }
+  if (n === 'intro') { fecha(); nuvemIntro(); return; }
   if (n === 'minha') { fecha(); const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (eu) nuvemAbre(eu); else nuvemUsuarios(); return; }
   if (n === 'copia') { nuvemCopia(); nuvemMenu(); msg('copiado — abra a sua árvore e cole onde quiser'); return; }
   if (n === 'cola') { fecha(); nuvemCola(); return; }
@@ -53963,6 +53979,107 @@ async function nuvemMenuAcao(n, el) {
   });
   m.addEventListener('keydown', e => e.stopPropagation());
 })();
+// fix 1600 — O USUÁRIO É UMA PESSOA DA ÁRVORE: ninguém existe sem lugar e sem hora. Ao entrar na própria árvore, garante o
+// CAMINHO até a pessoa (os ancestrais de «Pessoas», com os mesmos ids e datas do banco de origem — assim copiar/colar entre
+// árvores casa no mesmo lugar) e a pessoa: Pessoas › Família <sobrenome> › <Nome> › Físico · Mente · Cidadão, nascendo
+// quando a conta nasceu. Só acrescenta o que falta; o perfil guarda o id da pessoa (`perfis.pessoa`).
+const NUVEM_CAMINHO = [['Universo','Tudo',-13700000000],['Laniakea','Universo',-13600000000],['Virgo-sc','Laniakea',-13600000000],
+  ['Grupo-local','Virgo-sc',-13600000000],['Via-lactea','Grupo-local',-13600000000],['Braco-orion','Via-lactea',-13000000000],
+  ['Sistema-solar','Braco-orion',-4600000000],['Terra e Lua','Sistema-solar',-4540000000],['Terra','Terra e Lua',-4540000000],
+  ['Biosfera','Terra',-3800000000],['Reino dos Animais','Biosfera',-600000000],['Filo Cordados','Reino dos Animais',-530000000],
+  ['Classe Mamíferos','Filo Cordados',-225000000],['Ordem Primatas','Classe Mamíferos',-60000000],['Família Hominídeos','Ordem Primatas',-15000000],
+  ['Gênero Homo','Família Hominídeos',-2800000],['Espécie Homo sapiens sapiens (Humanidade)','Gênero Homo',-300000],
+  ['Pessoas','Espécie Homo sapiens sapiens (Humanidade)',-300000]];
+function nuvemExiste(id) { try { return !!findPathById(stack[0], id); } catch (e) { return false; } }
+function nuvemAnoDe(iso) { const ms = iso ? Math.max(0, Date.now() - new Date(iso).getTime()) : 0; return +(nowInstantYear() - ms / (365.2425 * 864e5)).toFixed(9); }   // no relógio do app (fuso dele)
+async function nuvemGaranteEu() {
+  if (!nuvemMinha()) return;
+  const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (!eu) return;
+  const L = (t, lugar, suj, acao, obj, prop, val, cls) => [t, '', '', lugar, suj, acao, obj || '', '', prop || '', val || '', '', cls || '', '', ''];
+  const linhas = [];
+  const nome = String(eu.nome || _nuvem.eu.email.split('@')[0]).trim();
+  let pid = eu.pessoa && nuvemExiste(eu.pessoa) ? eu.pessoa : null;
+  const tNasce = nuvemAnoDe(_nuvem.eu.created_at);
+  if (!pid) {
+    NUVEM_CAMINHO.forEach(([id, pai, t]) => { if (nuvemExiste(id)) return; linhas.push(L(t, pai, id, 'nasce'));
+      if (id === 'Universo') linhas.push(L(t, pai, id, 'tem', '', 'era antes', 'AC'), L(t, pai, id, 'tem', '', 'era depois', 'DC'));   // o nosso calendário (fix 1542)
+    });
+    const partes = nome.split(/\s+/), sob = partes.length > 1 ? partes[partes.length - 1] : '';
+    const fam = sob ? 'Família ' + sob : 'Família de ' + nome;
+    if (!nuvemExiste(fam)) linhas.push(L(tNasce, 'Pessoas', fam, 'nasce'), L(tNasce, 'Pessoas', fam, 'é', '', '', '', 'tipo: família humana'));
+    pid = nome; if (nuvemExiste(pid)) pid = nome + ' (' + (_nuvem.eu.email || 'usuário') + ')';
+    linhas.push(L(tNasce, fam, pid, 'nasce'), L(tNasce, fam, pid, 'é', '', '', '', 'tipo: pessoa'),
+      L(tNasce, fam, pid, 'é definido como', '', 'definição', 'Pessoa da ' + fam.replace(/^Família /, 'família ') + '; usuário do Conjuntos.'));
+  }
+  const pNo = nuvemExiste(pid) ? findPathById(stack[0], pid).slice(-1)[0] : null;
+  const temFilho = tp => !!(pNo && (pNo.children || []).some(c => (c.classes || []).some(k => String(k.categoria || k.cat || '') === 'tipo' && String(k.nome || k.valor || k.classe || '') === tp)
+    || new RegExp('^(f[ií]sico de|mente de|cidad[aã]o) ', 'i').test(c.name || c.id) && (c.name || c.id).toLowerCase().startsWith({ 'físico': 'físico', 'mente': 'mente', 'cidadão': 'cidadão' }[tp])));
+  [['Físico de ' + pid, 'físico'], ['Mente de ' + pid, 'mente'], ['Cidadão ' + pid, 'cidadão']].forEach(([id, tp]) => {
+    if (temFilho(tp) || nuvemExiste(id)) return;   // os três pilares da pessoa, procurados DENTRO dela (outro «Gabriel» não conta)
+    const t = nuvemExiste(pid) ? (findPathById(stack[0], pid).slice(-1)[0].birthYear ?? tNasce) : tNasce;
+    linhas.push(L(t, pid, id, 'nasce'), L(t, pid, id, 'é', '', '', '', 'tipo: ' + tp));
+  });
+  if (linhas.length) {
+    let base; try { base = buildDbCsv(); } catch (e) { console.warn(e); return; }
+    const texto = base + linhas.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+    const ids = stack.map(n => n.id);
+    await recarregaDoTexto(texto, { semEspelho: true }); _bancoAberto = true;
+    _nuvem.fila = texto; await nuvemGrava();
+  }
+  if (eu.pessoa !== pid) { eu.pessoa = pid; if (_nuvem.arvore) _nuvem.arvore.pessoa = pid; await _nuvem.sb.from('perfis').update({ pessoa: pid }).eq('id', _nuvem.eu.id); }
+}
+// fix 1600 — Gabriel: «uma msg no início, algo filosófico, como se perguntasse se ela concorda que está no universo, na
+// terra... lúdico, mas real». Na primeira entrada na própria árvore: perguntas que descem pelo caminho dela (o MODELO:
+// sujeitos dentro de sujeitos, no tempo), uma por vez; no fim leva à pessoa dela na árvore. Uma vez por conta.
+function nuvemIntroTalvez() {
+  const k = 'conj-intro-' + _nuvem.eu.id; let visto = false; try { visto = !!localStorage.getItem(k); } catch (e) {}
+  if (visto || !nuvemMinha()) return;
+  try { localStorage.setItem(k, '1'); } catch (e) {}
+  nuvemIntro();
+}
+function nuvemIntro() {
+  const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id) || {}, nome = String(eu.nome || '').split(/\s+/)[0] || 'você';
+  const pth = eu.pessoa ? findPathById(stack[0], eu.pessoa) : null, fam = pth && pth.length > 1 ? (pth[pth.length - 2].name || pth[pth.length - 2].id) : 'uma família';
+  const P = [
+    'Olá, ' + nuvemEsc(nome) + '. Antes de tudo: você concorda que <b>existe</b> — agora, neste instante?',
+    'E que existe <b>dentro</b> de algo maior: o <b>Universo</b>, que começou há uns 13,7 bilhões de anos?',
+    'Dentro dele, numa galáxia — a <b>Via Láctea</b> —, girando em volta de uma estrela, o <b>Sol</b>?',
+    'Num planeta, a <b>Terra</b>, que se formou há 4,5 bilhões de anos — e onde, há 3,8 bilhões, a vida começou?',
+    'Que você é <b>vida</b>: um animal, um mamífero, um primata — um <b>ser humano</b>, espécie que surgiu há uns 300 mil anos?',
+    'E que nasceu numa <b>família</b>, num <b>dia</b>, num <b>lugar</b> — e que, desde então, faz, tem e é muitas coisas?'];
+  const NS = ['Tudo bem — a dúvida também mora aqui.', 'Justo. Mas olhe para cima numa noite escura…', 'Ninguém sente a Terra girar. Ela gira mesmo assim.',
+    'O chão que você pisa conta essa história.', 'Seu DNA concorda, mesmo que você hesite.', 'Mesmo sem saber o dia, ele existiu.'];
+  let i = 0;
+  const t = nuvemTela('usr-intro', '<div class="usr-titulo">Conjuntos</div><div class="ui-cx"><div class="ui-p"></div><div class="ui-ns"></div><div class="ui-bts"></div><div class="ui-pontos"></div></div>'
+    + '<div class="usr-cantos"><button type="button" class="usr-link" data-ir="pula">pular</button></div>');
+  const p = t.querySelector('.ui-p'), ns = t.querySelector('.ui-ns'), bts = t.querySelector('.ui-bts'), pts = t.querySelector('.ui-pontos');
+  const fim = (irEu) => { nuvemFechaTelas(); nuvemBarra(true); if (irEu) nuvemIrEu(); };
+  t.querySelector('[data-ir="pula"]').onclick = () => fim(false);
+  const passo = () => {
+    p.classList.remove('in'); void p.offsetWidth;
+    pts.innerHTML = P.map((_, j) => '<i class="' + (j < i ? 'f' : j === i ? 'a' : '') + '"></i>').join('');
+    if (i < P.length) {
+      p.innerHTML = P[i]; ns.textContent = '';
+      bts.innerHTML = '<button type="button" class="usr-bt" data-r="s">concordo</button><button type="button" class="usr-link" data-r="n">não sei</button>';
+    } else {
+      p.innerHTML = 'Então você já está aqui. <b>Cada coisa existe dentro de outra, e tudo tem hora.</b><br><span class="ui-cam">Universo › Via Láctea › Sistema Solar › Terra › Biosfera › … › Humanidade › Pessoas › '
+        + nuvemEsc(fam) + ' › <b>' + nuvemEsc(eu.pessoa || nome) + '</b></span>Esta é a sua árvore. Comece por você.';
+      ns.textContent = '';
+      bts.innerHTML = '<button type="button" class="usr-bt" data-r="eu">✦ ver onde estou</button>';
+    }
+    p.classList.add('in');
+    bts.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+      if (b.dataset.r === 'eu') { fim(true); return; }
+      if (b.dataset.r === 'n') { ns.textContent = NS[i] || ''; setTimeout(() => { i++; passo(); }, 1700); bts.innerHTML = ''; return; }
+      i++; passo(); });
+  };
+  passo();
+}
+function nuvemIrEu() {
+  const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (!eu || !eu.pessoa) return;
+  const pth = findPathById(stack[0], eu.pessoa); if (!pth) return;
+  pushHistory(); stack = pth; currentTime = enterTimeFor(cur()); smartFrameView(); renderTicks(); render('in');
+}
 // ── início ────────────────────────────────────────────────────────────
 function nuvemModoLocal() {
   _nuvem.ativo = false; document.body.classList.remove('nuvem-on'); nuvemFechaTelas(); nuvemCanto(); document.body.classList.remove('arvore-alheia');
