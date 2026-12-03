@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1602</title>
+<title>Conjuntos · 1603</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -44139,7 +44139,8 @@ frameName.addEventListener('change', () => {
   renderTimeline();
 });
 frameName.addEventListener('input', ajustaLarguraDoNome);   // fix 450: cresce/encolhe enquanto digita
-btnBack.addEventListener('click', () => { if (goBackState()) render('out'); else navVoltaSobe(); });
+btnBack.addEventListener('click', () => { if (stack.length < 2 && window._nuvem && _nuvem.ativo) { nuvemUsuarios(); return; }   // fix 1603: no Tudo, o ‹ sobe sempre aos usuários
+  if (goBackState()) render('out'); else navVoltaSobe(); });
 // fix 1598 — Gabriel: «sempre pode ter um botão de voltar disponível, no canto superior esquerdo». Modelo: o ‹ volta pelo
 // caminho andado; sem caminho, sobe um nível (pai); no Tudo, sobe aos usuários (o nível acima). Mora fixo no canto de cima
 // à esquerda (junto do › quando há caminho para a frente), em todas as telas — inclusive no céu do Tudo.
@@ -44151,7 +44152,7 @@ function navVoltaPode() { return navHistory.length > 0 || stack.length > 1 || !!
 function navVoltaAtualiza() {
   const b = document.getElementById('btn-back'); if (!b) return;
   b.disabled = !navVoltaPode();
-  b.title = navHistory.length ? 'voltar (por onde você andou)' : stack.length > 1 ? 'subir um nível' : 'subir aos usuários';
+  b.title = stack.length < 2 ? 'subir aos usuários' : navHistory.length ? 'voltar (por onde você andou)' : 'subir um nível';
 }
 (function navVoltaCanto() {
   const b = document.getElementById('btn-back'), f = document.getElementById('btn-fwd'); if (!b) return;
@@ -54073,7 +54074,7 @@ function nuvemIntro() {
   // fix 1601 — imagens que vão se aproximando: do Universo inteiro até a pessoa (cada passo entra DENTRO do anterior)
   const FP = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + f + '?width=1600';
   const IMG = [FP('Observable_universe_r2.jpg'), FP('Hubble_ultra_deep_field_high_rez.jpg'), FP('ESO_-_Milky_Way.jpg'),
-    FP('The_Earth_seen_from_Apollo_17.jpg'), FP('Akha_cropped_hires.JPG'), FP('Mother_and_child_(SM_sg1176z).png'), FP('Da_Vinci_Vitruve_Luc_Viatour.jpg')];
+    FP('The_Earth_seen_from_Apollo_17.jpg'), FP('Akha_cropped_hires.JPG'), FP('Mother_and_child_(SM_sg1176z).png'), FP('Lunch_atop_a_Skyscraper.jpg')];   // fix 1603: no fim, gente (não o Vitruviano)
   IMG.forEach(u => { const im = new Image(); im.src = u; });
   let i = 0;
   const t = nuvemTela('usr-intro', '<div class="usr-titulo">Conjuntos</div><div class="ui-cx"><div class="ui-p"></div><div class="ui-ns"></div><div class="ui-bts"></div><div class="ui-pontos"></div></div>'
