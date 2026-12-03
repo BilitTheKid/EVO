@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1605</title>
+<title>Conjuntos · 1606</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -10816,7 +10816,14 @@ body:not(.tl-zoom-aberto) #timeline.tl-dens-min-on .tls .tl-dot.tls-filho > .tl-
   background: rgba(17,24,39,.88); color: #ffd54a; font: 700 11px/1.3 'DM Mono', monospace; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
 #tl-momento::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; margin-left: -.75px; height: var(--fio, 0px); background: rgba(17,24,39,.75); }
 #tl-momento::before { content: ''; position: absolute; left: 50%; top: calc(100% + var(--fio, 0px) - 3px); width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffd54a; box-shadow: 0 0 0 1.5px rgba(17,24,39,.85); }
-#tl-momento[hidden], #tl-fantasma[hidden] { display: none !important; }   /* fix 1464: o «.rl-mini» (display: grid !important) desescondia o relógio fantasma */
+#tl-momento[hidden], #tl-fantasma[hidden] { display: none !important; }
+/* fix 1606: imã das estrelas — perto já conta como em cima */
+#tl-lane.tls .tls-agora.ima, #tl-lane.tls .tl-dot.ima, #tl-lane.tls .tls-ref.ima { z-index: 9500 !important; }
+.tls .tls-ref.ima .tls-ref-estrela span { transform: scale(1.2); }
+.tls .tls-agora.ima .tls-agora-estrela span { animation: none; transform: scale(1.3); }
+.tls .tls-agora.convida.ima .tls-agora-volta { opacity: 1; transform: translateX(-50%); }
+#tl-lane .tl-dot.ima > .glyph { filter: brightness(1.15) drop-shadow(0 0 4px rgba(255,214,74,.9)); }
+#tl-viewport.tl-ima { cursor: pointer; }   /* fix 1464: o «.rl-mini» (display: grid !important) desescondia o relógio fantasma */
 #tl-momento.abaixo::after { top: auto; bottom: 100%; }
 #tl-momento.abaixo::before { top: auto; bottom: calc(100% + var(--fio, 0px) - 3px); }
 #narrador { display: none !important; }   /* fix 1350: a história é contada nos cards; os botões moram na linha de botões */
@@ -47822,7 +47829,11 @@ function tlsRefDown(e, salta) {
     clearTimeout(tRen); clearTimeout(tGrade); tGrade = 0;
     const x = gTlsArraste;
     gTlsArraste = null; phDragging = false;
-    if (!moveu || x == null) { renderTimeline(); return; }
+    if (!moveu || x == null) {
+      // fix 1606: o momento no presente É a estrela do agora — clicar nela religa no agora (como a estrela verde, fix 1041)
+      if (!moveu && tlLane.querySelector(':scope > .tls-ref.presente') && typeof relogioDeVerdade === 'function' && relogioDeVerdade()) {
+        try { gRelogioPausado = false; setLupaAgora(true); relogioPlaySincroniza(); } catch (_) {} }
+      renderTimeline(); return; }
     pushHistory();
     if (typeof gLupaAgora !== 'undefined' && gLupaAgora) setLupaAgora(false);
     currentTime = pxToYear(x);
@@ -54623,7 +54634,7 @@ document.addEventListener('click', e => {
     return dia + ' ' + hora.slice(0, 5);
   };
   let raf = 0, ev = null;
-  const some = () => { clearTimeout(fundeT); est0.classList.remove('funde'); pil.hidden = true; est0.hidden = true; vp.classList.remove('tl-fantasma'); };
+  const some = () => { imaPoe(null); clearTimeout(fundeT); est0.classList.remove('funde'); pil.hidden = true; est0.hidden = true; vp.classList.remove('tl-fantasma'); };
   // fix 1504 — Gabriel: «quando coloco o mouse em cima de uma estrela, a estrela fantasma que vinha andando comigo tem que
   // se fundir nessa estrela, para que não fiquem duas na tela». Ela desliza até o centro da estrela, encolhe e se dissolve
   // nela; o relógio fantasma sai junto. Saindo da estrela, ela renasce dali e volta a seguir o mouse
@@ -54649,12 +54660,30 @@ document.addEventListener('click', e => {
   const esconde = (sair) => { some();
     if (sair === true && gTlPrev != null && document.querySelector('#grid .fe-matrix-pinned')) { document.removeEventListener('mousemove', vigia, true); document.addEventListener('mousemove', vigia, true); return; }
     try { tlPrevTira(); } catch (_) {} };
+  // fix 1606 — Gabriel: «faça com que seja fácil clicar na estrela do agora». IMÃ DAS ESTRELAS (todas as estrelas da
+  // timeline): com o mouse perto de uma estrela de verdade (agora: 30 px; as outras: 20 px), a fantasma se funde nela, o
+  // relógio fantasma não aparece por cima, e o clique vai para a estrela — nunca para um instante vizinho da régua.
+  let imaEl = null;
+  const imaPoe = el => { if (imaEl === el) return; if (imaEl) imaEl.classList.remove('ima'); imaEl = el; if (el) el.classList.add('ima'); vp.classList.toggle('tl-ima', !!el); };
+  const imaAcha = (cx, cy) => {
+    let best = null, bd = Infinity;
+    const testa = (el, g, raio) => { const q = g.getBoundingClientRect(); if (!q.width) return;
+      const d = Math.hypot(cx - (q.left + q.width / 2), cy - (q.top + q.height / 2)); if (d <= raio && d < bd) { bd = d; best = el; } };
+    lane.querySelectorAll(':scope > .tls-agora:not(.tls-saindo)').forEach(a => { const g = a.querySelector('.tls-agora-estrela'); if (g) testa(a, g, 30); });
+    lane.querySelectorAll(':scope > .tls-ref:not(.tls-saindo)').forEach(a => { const g = a.querySelector('.tls-ref-estrela'); if (g) testa(a, g, a.classList.contains('presente') ? 30 : 22); });
+    if (best) return best;   // o agora e o momento têm a preferência
+    lane.querySelectorAll('.tl-dot:not(.tls-saindo)').forEach(d => { if (getComputedStyle(d).visibility === 'hidden') return; testa(d, d.querySelector(':scope > .glyph') || d, 20); });
+    return best;
+  };
   const mostra = () => { raf = 0; if (!ev) return;
-    if (!document.body.classList.contains('tl-arrastando')) { const fl = ev.target.closest('.tl-dot.tls-filho[data-id]');
+    { const perto = document.body.classList.contains('tl-arrastando') || ev.target.closest('.tls-agora, .tl-dot') ? null : imaAcha(ev.clientX, ev.clientY);
+      imaPoe(perto);
+      if (perto && perto.matches('.tls-agora, .tls-ref')) { fundeEm(perto.querySelector('.tls-agora-estrela, .tls-ref-estrela') || perto); try { tlPrevTira(); } catch (_) {} return; } }
+    if (!document.body.classList.contains('tl-arrastando')) { const fl = imaEl && imaEl.matches('.tl-dot.tls-filho[data-id]') ? imaEl : ev.target.closest('.tl-dot.tls-filho[data-id]');
       if (fl) { fundeEm(fl); try { const q = fl.getBoundingClientRect(), r0 = lane.getBoundingClientRect(); let y0 = pxToYear(q.left + q.width / 2 - r0.left);
           const nf = (cur().children || []).find(k => String(k.id) === fl.dataset.id); if (nf && nf.birthYear != null && isFinite(nf.birthYear)) y0 = Math.max(y0, nf.birthYear);
           tlPrevPoe(y0); } catch (_) {} return; } }
-    { const dot = !document.body.classList.contains('tl-arrastando') && ev.target.closest('.tl-dot');   // fix 1504: estrela → a fantasma se funde nela
+    { const dot = !document.body.classList.contains('tl-arrastando') && (imaEl || ev.target.closest('.tl-dot'));   // fix 1504: estrela → a fantasma se funde nela
       if (dot) { fundeEm(dot); try { tlPrevTira(); } catch (_) {} return; } }
     if (document.body.classList.contains('tl-arrastando') || ev.target.closest('.tls-ref-data, button, .tl-anc-name, .tl-anc-date, .tl-dot, .tl-dot-tip, #tl-sobe, .tls-agora')) { esconde(); return; }
     // fix 1356 — Gabriel: «quando entro na zona das estrelas e dos ancestrais você pode ocultar essa pílula»: da ponta esquerda
@@ -54693,7 +54722,16 @@ document.addEventListener('click', e => {
   vp.addEventListener('mousemove', e => { ev = e; if (!raf) raf = requestAnimationFrame(mostra); }, { passive: true });
   document.addEventListener('tl-mexe', () => { if (ev && !est0.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0; } mostra(); } });   // fix 1553
   // fix 1442: pegar a estrela fantasma É pegar a estrela do momento — ela vai para baixo do mouse e o arraste continua
+  let engole = false;
+  document.addEventListener('click', e => { if (engole && e.isTrusted) { engole = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   vp.addEventListener('pointerdown', e => {
+    if (imaEl && e.button === 0 && imaEl.isConnected && !(e.target.closest && e.target.closest('button, .tls-agora, .tl-dot'))) {
+      const alvo = imaEl; e.stopImmediatePropagation(); e.preventDefault();
+      if (alvo.classList.contains('tls-ref')) { tlsRefDown(e); return; }   // o momento: pegar = arrastar; clique = fix 1606 em tlsRefDown
+      engole = true; setTimeout(() => { engole = false; }, 600);
+      document.addEventListener('pointerup', () => { if (alvo.isConnected) alvo.click(); }, { once: true, capture: true });
+      return;
+    }
     if (est0.hidden || e.button !== 0 || e.pointerType === 'touch' || (e.target.closest && e.target.closest('button, .tls-agora, .tl-dot, .tls-ref-data'))) return;
     e.stopImmediatePropagation(); try { tlPrevTira(true); } catch (_) {} esconde(); tlsRefDown(e, true);
   }, true);
