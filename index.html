@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1597</title>
+<title>Conjuntos · 1598</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11470,6 +11470,13 @@ body.no-tudo #nuvem-barra button, body.no-tudo #nuvem-barra .nb-galho { color: #
   border-radius: 999px; border: 1px solid rgba(224,168,0,.75); background: rgba(27,31,58,.92); color: #ffe7b0; font: 700 11px/1 var(--font-mono); cursor: pointer;
   box-shadow: 0 0 10px rgba(255,200,110,.25); transition: box-shadow .2s, max-width .25s; }
 #usr-canto[hidden] { display: none; }
+/* fix 1598 — o ‹ (e o ›) fixos no canto de cima à esquerda, em todas as telas */
+#nav-canto { position: fixed; top: 4px; left: 6px; z-index: 9650; display: flex; gap: 4px; }
+#nav-canto #btn-back, #nav-canto #btn-fwd { width: 26px !important; height: 26px !important; font-size: 18px !important; }
+body.usr-on #nav-canto { display: none; }
+.usr-volta { position: absolute; top: 12px; left: 14px; width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid rgba(255,214,122,.55); background: rgba(255,214,122,.10);
+  color: #ffe7b0; font: 700 20px/1 var(--font-mono); cursor: pointer; display: grid; place-items: center; }
+.usr-volta:hover { background: rgba(255,214,122,.22); box-shadow: 0 0 16px rgba(255,200,110,.35); }
 #btn-app-menu.usr-av-bt { border-radius: 50%; overflow: hidden; padding: 0; font: 700 13px/1 var(--font-mono); color: #1b1f3a; border: 1.5px solid rgba(224,168,0,.85);
   background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); box-shadow: 0 0 10px rgba(255,200,110,.35); }
 #btn-app-menu.usr-av-bt:hover { color: #1b1f3a; box-shadow: 0 0 16px rgba(255,200,110,.6); }
@@ -38747,7 +38754,7 @@ function _render(dir, opts) {
     if (frameIdEl) frameIdEl.textContent = (n.isEverything || n.id == null || String(n.id) === (n.name || '')) ? '' : ('#' + n.id);
     renderFrameFotos(n);   // fix 447: as fotos DO LUGAR, na barra de cima
     { const del = document.getElementById('btn-del-sujeito'); if (del) del.style.display = stack.length < 2 ? 'none' : ''; }   // fix 708
-    btnBack.disabled = navHistory.length === 0;
+    navVoltaAtualiza();   // fix 1598: o ‹ sempre disponível
     if (btnFwd) { btnFwd.disabled = !navFuturo.length; btnFwd.hidden = !navFuturo.length; }   // fix 1302: só existe depois de voltar
   }
 
@@ -44105,7 +44112,26 @@ frameName.addEventListener('change', () => {
   renderTimeline();
 });
 frameName.addEventListener('input', ajustaLarguraDoNome);   // fix 450: cresce/encolhe enquanto digita
-btnBack.addEventListener('click', () => { if (goBackState()) render('out'); });
+btnBack.addEventListener('click', () => { if (goBackState()) render('out'); else navVoltaSobe(); });
+// fix 1598 — Gabriel: «sempre pode ter um botão de voltar disponível, no canto superior esquerdo». Modelo: o ‹ volta pelo
+// caminho andado; sem caminho, sobe um nível (pai); no Tudo, sobe aos usuários (o nível acima). Mora fixo no canto de cima
+// à esquerda (junto do › quando há caminho para a frente), em todas as telas — inclusive no céu do Tudo.
+function navVoltaSobe() {
+  if (stack.length > 1) { window._sobeSemHist = true; sobeUmNivel(); return; }
+  if (window._nuvem && _nuvem.ativo) nuvemUsuarios();
+}
+function navVoltaPode() { return navHistory.length > 0 || stack.length > 1 || !!(window._nuvem && _nuvem.ativo); }
+function navVoltaAtualiza() {
+  const b = document.getElementById('btn-back'); if (!b) return;
+  b.disabled = !navVoltaPode();
+  b.title = navHistory.length ? 'voltar (por onde você andou)' : stack.length > 1 ? 'subir um nível' : 'subir aos usuários';
+}
+(function navVoltaCanto() {
+  const b = document.getElementById('btn-back'), f = document.getElementById('btn-fwd'); if (!b) return;
+  const c = document.createElement('div'); c.id = 'nav-canto'; document.body.appendChild(c);
+  c.appendChild(b); if (f) c.appendChild(f);
+  setInterval(navVoltaAtualiza, 500); navVoltaAtualiza();
+})();
 if (btnFwd) btnFwd.addEventListener('click', () => { if (goForwardState()) render('in'); });   // fix 1302
 btnAddChild.addEventListener('click', async () => {
   if (!editableNow()) return; // continente morto neste tempo — sem novos elementos
@@ -44189,7 +44215,8 @@ function sobeUmNivel() {
   const grid = document.getElementById('grid'), filho = cur(), velho = stack.slice();
   const reduz = matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const vai = () => {
-    pushHistory(); stack = stack.slice(0, -1); currentTime = enterTimeFor(cur()); smartFrameView(); renderTicks(); render('out', { skipAnim: true });
+    if (!window._sobeSemHist) pushHistory(); window._sobeSemHist = false;   // fix 1598: subir pelo ‹ não grava caminho (o próximo ‹ continua subindo)
+    stack = stack.slice(0, -1); currentTime = enterTimeFor(cur()); smartFrameView(); renderTicks(); render('out', { skipAnim: true });
     if (!grid || reduz || !grid.animate) { try { feVoltouPisca(velho); } catch (e) {} _sobeAnim = false; return; }
     let ox = '50%', oy = '30%';
     try { const c = [...grid.querySelectorAll('.fe-chip, .card')].find(k => k._node === filho);
@@ -53670,7 +53697,7 @@ function nuvemEntraTela(msg, criar) {
     e.preventDefault(); const d = new FormData(f), bt = f.querySelector('.usr-bt'); bt.disabled = true; m.textContent = '…';
     try {
       if (criar) {
-        const { data, error } = await _nuvem.sb.auth.signUp({ email: d.get('email'), password: d.get('senha'), options: { data: { nome: String(d.get('nome') || '').trim() } } });
+        const { data, error } = await _nuvem.sb.auth.signUp({ email: d.get('email'), password: d.get('senha'), options: { data: { nome: String(d.get('nome') || '').trim() }, emailRedirectTo: location.origin + location.pathname } });   // fix 1598
         if (error) throw error;
         if (!data.session) { nuvemEntraTela('Conta criada. Confirme pelo link que chegou no seu email e depois entre.'); return; }
       } else {
@@ -53700,8 +53727,10 @@ function nuvemQuando(s) { if (!s) return ''; const d = new Date(s); return d.toL
 async function nuvemUsuarios() {
   await nuvemDescarrega();
   const t = nuvemTela('usr-ceu', '<div class="usr-titulo">Usuários</div><div class="usr-estrelas"><div class="usr-msg">…</div></div>'
+    + (_nuvem.arvore ? '<button type="button" class="usr-volta" data-ir="volta" title="voltar para a árvore de ' + nuvemEsc(_nuvem.arvore.nome) + '">‹</button>' : '')
     + '<div class="usr-cantos"><button type="button" class="usr-link" data-ir="sair">sair</button></div>'
     + '<form class="usr-convida"><input name="email" type="email" placeholder="email do amigo" required><button type="submit" class="usr-bt">✉ convidar</button><span class="usr-msg"></span></form>');
+  { const v = t.querySelector('[data-ir="volta"]'); if (v) v.onclick = () => { nuvemFechaTelas(); nuvemBarra(true); }; }   // fix 1598
   t.querySelector('[data-ir="sair"]').onclick = async () => { await nuvemDescarrega(); await _nuvem.sb.auth.signOut(); _nuvem.eu = null; nuvemEntraTela(); };
   const fc = t.querySelector('.usr-convida');
   fc.onsubmit = async e => { e.preventDefault(); const em = String(new FormData(fc).get('email') || '').trim().toLowerCase(), m = fc.querySelector('.usr-msg');
