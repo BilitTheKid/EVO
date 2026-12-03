@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1601</title>
+<title>Conjuntos · 1602</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11463,6 +11463,11 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-av { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-size: 40px; font-weight: 700; color: #1b1f3a;
   background: radial-gradient(circle at 40% 35%, #fff8e0, #ffd37a 55%, #e0a800); box-shadow: 0 0 30px rgba(255,214,122,.45), 0 0 70px rgba(255,200,110,.18); transition: box-shadow .2s; }
 .usr-av img { width: 100%; height: 100%; object-fit: cover; }
+.usr-av { position: relative; overflow: visible; }
+.usr-av img { border-radius: 50%; }
+.usr-jornada { position: absolute; right: -6px; bottom: -4px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 18px/1 var(--font-mono); color: #1b1f3a; background: #fff; border: 2px solid #ffd37a; box-shadow: 0 0 12px rgba(255,200,110,.6); cursor: pointer; transition: transform .25s; }
+.usr-jornada:hover { transform: rotate(-180deg) scale(1.1); }
 .usr-estrela:not(.eu) .usr-av { background: radial-gradient(circle at 40% 35%, #f0f4ff, #9fb6ff 55%, #5a72d6); box-shadow: 0 0 30px rgba(160,185,255,.45), 0 0 70px rgba(140,170,255,.18); }
 .usr-estrela:hover .usr-av { box-shadow: 0 0 40px rgba(255,214,122,.7), 0 0 90px rgba(255,200,110,.3); }
 .usr-nome { font-size: 16px; font-weight: 700; color: #fff; }
@@ -53775,6 +53780,11 @@ async function nuvemUsuarios() {
       + '<span class="usr-info">' + (p.arvore_bytes ? 'árvore · ' + nuvemTamanho(p.arvore_bytes) + ' · ' + nuvemQuando(p.arvore_gravada) : 'árvore vazia') + '</span>';
     b.title = eu ? 'entrar na sua árvore' : 'ver a árvore de ' + p.nome + ' (só leitura; dá para copiar galhos para a sua)';
     b.onclick = () => nuvemAbre(p, b);
+    if (eu) {   // fix 1602: na entrada, junto da sua estrela — reiniciar a jornada (apresentação + passeio)
+      const j = document.createElement('span'); j.className = 'usr-jornada'; j.setAttribute('role', 'button'); j.title = 'reiniciar a jornada: do Universo até você'; j.textContent = '↻';
+      j.onclick = async e => { e.stopPropagation(); await nuvemAbre(p, b); if (nuvemMinha()) nuvemIntro(); };
+      b.querySelector('.usr-av').appendChild(j);
+    }
     box.appendChild(b);
   });
 }
