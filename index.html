@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1598</title>
+<title>Conjuntos · 1599</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11434,6 +11434,7 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-bt:disabled { opacity: .5; cursor: default; }
 .usr-link { background: none; border: 0; color: #bcd0ff; font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .usr-link.fraco { color: rgba(220,225,255,.4); font-size: 11.5px; }
+.usr-ok { padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(74,222,128,.7); background: rgba(74,222,128,.14); color: #bbf7d0; font-size: 14px; font-weight: 700; box-shadow: 0 0 22px rgba(74,222,128,.25); }
 .usr-msg { min-height: 1.2em; font-size: 12.5px; color: #ffd0a0; text-align: center; }
 .usr-estrelas { display: flex; flex-wrap: wrap; justify-content: center; gap: 46px; max-width: 1100px; }
 .usr-estrela { display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 6px; border-radius: 18px; transition: transform .2s; }
@@ -53726,7 +53727,10 @@ function nuvemTamanho(b) { return b == null ? '' : b > 1048576 ? (b / 1048576).t
 function nuvemQuando(s) { if (!s) return ''; const d = new Date(s); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
 async function nuvemUsuarios() {
   await nuvemDescarrega();
-  const t = nuvemTela('usr-ceu', '<div class="usr-titulo">Usuários</div><div class="usr-estrelas"><div class="usr-msg">…</div></div>'
+  const bv = _nuvem.boasVindas; _nuvem.boasVindas = null;
+  const t = nuvemTela('usr-ceu', '<div class="usr-titulo">Usuários</div>'
+    + (bv ? '<div class="usr-ok">✓ ' + (bv === 'signup' ? 'Conta confirmada! Você já está dentro.' : 'Email confirmado! Você já está dentro.') + '</div>' : '')
+    + '<div class="usr-estrelas"><div class="usr-msg">…</div></div>'
     + (_nuvem.arvore ? '<button type="button" class="usr-volta" data-ir="volta" title="voltar para a árvore de ' + nuvemEsc(_nuvem.arvore.nome) + '">‹</button>' : '')
     + '<div class="usr-cantos"><button type="button" class="usr-link" data-ir="sair">sair</button></div>'
     + '<form class="usr-convida"><input name="email" type="email" placeholder="email do amigo" required><button type="submit" class="usr-bt">✉ convidar</button><span class="usr-msg"></span></form>');
@@ -53974,6 +53978,7 @@ async function nuvemInicia() {
     // fix 1594: voltando do Google com erro (ex.: email não convidado), o motivo vem no endereço
     const volta = new URLSearchParams((location.hash || '').replace(/^#/, '') + '&' + (location.search || '').replace(/^\?/, ''));
     const erro = volta.get('error_description') || volta.get('error');
+    if (!erro && /^(signup|email|invite|magiclink)$/.test(volta.get('type') || '')) _nuvem.boasVindas = volta.get('type');   // fix 1599: voltou do link de confirmação
     let { data } = await _nuvem.sb.auth.getSession();   // o cliente lê o token do endereço sozinho; só depois o endereço é limpo
     if (!(data && data.session) && volta.get('code')) { try { await _nuvem.sb.auth.exchangeCodeForSession(volta.get('code')); ({ data } = await _nuvem.sb.auth.getSession()); } catch (e) {} }
     if (erro || volta.get('code') || volta.get('access_token')) history.replaceState(null, '', location.pathname);
