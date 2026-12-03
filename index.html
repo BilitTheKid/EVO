@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1600</title>
+<title>Conjuntos · 1601</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -11435,6 +11435,16 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-link { background: none; border: 0; color: #bcd0ff; font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .usr-link.fraco { color: rgba(220,225,255,.4); font-size: 11.5px; }
 .usr-ok { padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(74,222,128,.7); background: rgba(74,222,128,.14); color: #bbf7d0; font-size: 14px; font-weight: 700; box-shadow: 0 0 22px rgba(74,222,128,.25); }
+.ui-fundo { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.ui-fundo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, rgba(5,6,13,.35) 0%, rgba(5,6,13,.72) 55%, rgba(5,6,13,.92) 100%); }
+.ui-img { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transform: scale(.35); filter: saturate(1.1);
+  transition: opacity 1.4s ease, transform 1.6s cubic-bezier(.2,.7,.2,1); }
+.ui-img.in { opacity: .85; transform: scale(1); animation: ui-mergulha 16s linear 1.6s forwards; }
+.ui-img.sai { opacity: 0 !important; transform: scale(4.5) !important; animation: none; transition: opacity 1.3s ease-in, transform 1.6s cubic-bezier(.6,0,.9,.4); }
+@keyframes ui-mergulha { from { transform: scale(1); } to { transform: scale(1.35); } }
+.ui-av { display: block; width: 110px; height: 110px; margin: 0 auto 18px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 40px rgba(255,200,110,.6), 0 0 0 3px rgba(255,214,122,.75); animation: ui-av-nasce 1.4s cubic-bezier(.2,.7,.2,1); }
+@keyframes ui-av-nasce { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.usr-tela > .usr-conteudo { z-index: 1; }
 .ui-cx { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 680px; text-align: center; }
 .ui-p { font-size: 22px; line-height: 1.5; color: #e6e8ff; opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; }
 .ui-p.in { opacity: 1; transform: none; }
@@ -53990,6 +54000,7 @@ const NUVEM_CAMINHO = [['Universo','Tudo',-13700000000],['Laniakea','Universo',-
   ['Classe Mamíferos','Filo Cordados',-225000000],['Ordem Primatas','Classe Mamíferos',-60000000],['Família Hominídeos','Ordem Primatas',-15000000],
   ['Gênero Homo','Família Hominídeos',-2800000],['Espécie Homo sapiens sapiens (Humanidade)','Gênero Homo',-300000],
   ['Pessoas','Espécie Homo sapiens sapiens (Humanidade)',-300000]];
+const NUVEM_CAMINHO_FOTO = {"Universo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hubble_ultra_deep_field_high_rez.jpg?width=640", "Laniakea": "https://commons.wikimedia.org/wiki/Special:FilePath/Laniakea.gif", "Virgo-sc": "https://commons.wikimedia.org/wiki/Special:FilePath/Local_supercluster.jpg?width=640", "Grupo-local": "https://commons.wikimedia.org/wiki/Special:FilePath/Localgrpgalax.gif", "Via-lactea": "https://commons.wikimedia.org/wiki/Special:FilePath/Earth-Rotation-Milkyway.gif", "Braco-orion": "https://commons.wikimedia.org/wiki/Special:FilePath/ESO_-_Milky_Way.jpg?width=640", "Sistema-solar": "https://commons.wikimedia.org/wiki/Special:FilePath/Solar_System_true_color.jpg?width=640", "Terra e Lua": "https://commons.wikimedia.org/wiki/Special:FilePath/Meteosat-12-fci-march-equinox-2025-noon.jpg?width=640", "Terra": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=640", "Biosfera": "https://commons.wikimedia.org/wiki/Special:FilePath/Formation_at_Lost_City_Field.jpg?width=640", "Reino dos Animais": "https://commons.wikimedia.org/wiki/Special:FilePath/Animal_diversity_b.png?width=640", "Filo Cordados": "https://commons.wikimedia.org/wiki/Special:FilePath/Pristella_maxillaris.jpg?width=640", "Classe Mamíferos": "https://commons.wikimedia.org/wiki/Special:FilePath/Mother_and_child_(SM_sg1176z).png?width=640", "Ordem Primatas": "https://commons.wikimedia.org/wiki/Special:FilePath/Primates_-_some_families.jpg?width=640", "Gênero Homo": "https://commons.wikimedia.org/wiki/Special:FilePath/Members_of_Genus_Homo_2.png?width=640", "Espécie Homo sapiens sapiens (Humanidade)": "https://commons.wikimedia.org/wiki/Special:FilePath/Pioneer_plaque.svg?width=640", "Pessoas": "https://commons.wikimedia.org/wiki/Special:FilePath/Da_Vinci_Vitruve_Luc_Viatour.jpg?width=640"};   // fix 1601: a foto de nascimento de cada degrau (a mesma do banco de origem)
 function nuvemExiste(id) { try { return !!findPathById(stack[0], id); } catch (e) { return false; } }
 function nuvemAnoDe(iso) { const ms = iso ? Math.max(0, Date.now() - new Date(iso).getTime()) : 0; return +(nowInstantYear() - ms / (365.2425 * 864e5)).toFixed(9); }   // no relógio do app (fuso dele)
 async function nuvemGaranteEu() {
@@ -54001,7 +54012,7 @@ async function nuvemGaranteEu() {
   let pid = eu.pessoa && nuvemExiste(eu.pessoa) ? eu.pessoa : null;
   const tNasce = nuvemAnoDe(_nuvem.eu.created_at);
   if (!pid) {
-    NUVEM_CAMINHO.forEach(([id, pai, t]) => { if (nuvemExiste(id)) return; linhas.push(L(t, pai, id, 'nasce'));
+    NUVEM_CAMINHO.forEach(([id, pai, t]) => { if (nuvemExiste(id)) return; const lf = L(t, pai, id, 'nasce'); if (NUVEM_CAMINHO_FOTO[id]) lf[12] = NUVEM_CAMINHO_FOTO[id]; linhas.push(lf);
       if (id === 'Universo') linhas.push(L(t, pai, id, 'tem', '', 'era antes', 'AC'), L(t, pai, id, 'tem', '', 'era depois', 'DC'));   // o nosso calendário (fix 1542)
     });
     const partes = nome.split(/\s+/), sob = partes.length > 1 ? partes[partes.length - 1] : '';
@@ -54049,20 +54060,34 @@ function nuvemIntro() {
     'E que nasceu numa <b>família</b>, num <b>dia</b>, num <b>lugar</b> — e que, desde então, faz, tem e é muitas coisas?'];
   const NS = ['Tudo bem — a dúvida também mora aqui.', 'Justo. Mas olhe para cima numa noite escura…', 'Ninguém sente a Terra girar. Ela gira mesmo assim.',
     'O chão que você pisa conta essa história.', 'Seu DNA concorda, mesmo que você hesite.', 'Mesmo sem saber o dia, ele existiu.'];
+  // fix 1601 — imagens que vão se aproximando: do Universo inteiro até a pessoa (cada passo entra DENTRO do anterior)
+  const FP = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + f + '?width=1600';
+  const IMG = [FP('Observable_universe_r2.jpg'), FP('Hubble_ultra_deep_field_high_rez.jpg'), FP('ESO_-_Milky_Way.jpg'),
+    FP('The_Earth_seen_from_Apollo_17.jpg'), FP('Akha_cropped_hires.JPG'), FP('Mother_and_child_(SM_sg1176z).png'), FP('Da_Vinci_Vitruve_Luc_Viatour.jpg')];
+  IMG.forEach(u => { const im = new Image(); im.src = u; });
   let i = 0;
   const t = nuvemTela('usr-intro', '<div class="usr-titulo">Conjuntos</div><div class="ui-cx"><div class="ui-p"></div><div class="ui-ns"></div><div class="ui-bts"></div><div class="ui-pontos"></div></div>'
     + '<div class="usr-cantos"><button type="button" class="usr-link" data-ir="pula">pular</button></div>');
   const p = t.querySelector('.ui-p'), ns = t.querySelector('.ui-ns'), bts = t.querySelector('.ui-bts'), pts = t.querySelector('.ui-pontos');
-  const fim = (irEu) => { nuvemFechaTelas(); nuvemBarra(true); if (irEu) nuvemIrEu(); };
+  let fundo = t.querySelector('.ui-fundo'); if (fundo) fundo.remove();
+  fundo = document.createElement('div'); fundo.className = 'ui-fundo'; t.insertBefore(fundo, t.querySelector('.usr-conteudo'));
+  const mostra = k => {   // a imagem atual mergulha (cresce e some); a próxima nasce pequena no centro e se abre
+    fundo.querySelectorAll('.ui-img:not(.sai)').forEach(o => { o.classList.add('sai'); setTimeout(() => o.remove(), 1700); });
+    const d = document.createElement('div'); d.className = 'ui-img';
+    d.style.backgroundImage = 'url("' + IMG[k].replace(/"/g, '%22') + '")'; fundo.appendChild(d);
+    requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('in')));
+  };
+  const fim = (irEu) => { nuvemFechaTelas(); nuvemBarra(true); if (irEu) nuvemPasseio(); };
   t.querySelector('[data-ir="pula"]').onclick = () => fim(false);
   const passo = () => {
     p.classList.remove('in'); void p.offsetWidth;
     pts.innerHTML = P.map((_, j) => '<i class="' + (j < i ? 'f' : j === i ? 'a' : '') + '"></i>').join('');
+    mostra(Math.min(i, IMG.length - 1));
     if (i < P.length) {
       p.innerHTML = P[i]; ns.textContent = '';
       bts.innerHTML = '<button type="button" class="usr-bt" data-r="s">concordo</button><button type="button" class="usr-link" data-r="n">não sei</button>';
     } else {
-      p.innerHTML = 'Então você já está aqui. <b>Cada coisa existe dentro de outra, e tudo tem hora.</b><br><span class="ui-cam">Universo › Via Láctea › Sistema Solar › Terra › Biosfera › … › Humanidade › Pessoas › '
+      p.innerHTML = (eu.foto ? '<img class="ui-av" src="' + nuvemEsc(eu.foto) + '" alt="">' : '') + 'Então você já está aqui. <b>Cada coisa existe dentro de outra, e tudo tem hora.</b><br><span class="ui-cam">Universo › Via Láctea › Sistema Solar › Terra › Biosfera › … › Humanidade › Pessoas › '
         + nuvemEsc(fam) + ' › <b>' + nuvemEsc(eu.pessoa || nome) + '</b></span>Esta é a sua árvore. Comece por você.';
       ns.textContent = '';
       bts.innerHTML = '<button type="button" class="usr-bt" data-r="eu">✦ ver onde estou</button>';
@@ -54074,6 +54099,30 @@ function nuvemIntro() {
       i++; passo(); });
   };
   passo();
+}
+// fix 1601 — Gabriel: «no final não entre direto aqui, dê uma navegada pelas estrelas, vai abrindo, até chegar… tem que
+// deixar o usuário já entendendo o modelo». O passeio: do Tudo, entra nível por nível pelo caminho da pessoa (cada
+// sujeito abre e mostra os de dentro), devagar nos marcos e rápido nos degraus do meio, até a própria pessoa.
+// Qualquer clique ou tecla pula para o fim.
+const NUVEM_MARCOS = new Set(['Universo', 'Via-lactea', 'Sistema-solar', 'Terra', 'Biosfera', 'Espécie Homo sapiens sapiens (Humanidade)', 'Pessoas']);
+async function nuvemPasseio() {
+  const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (!eu || !eu.pessoa) return;
+  const pth = findPathById(stack[0], eu.pessoa); if (!pth) return;
+  let pula = false; const para = () => { pula = true; };
+  const ouve = ['pointerdown', 'keydown', 'wheel']; ouve.forEach(ev => addEventListener(ev, para, { capture: true, once: true }));
+  const espera = ms => new Promise(r => { const t0 = performance.now(); (function tic() { if (pula || performance.now() - t0 >= ms) r(); else setTimeout(tic, 60); })(); });
+  const vai = n => { stack = pth.slice(0, n); currentTime = enterTimeFor(cur()); smartFrameView(); renderTicks(); render('in'); };
+  try {
+    vai(1); await espera(1300);
+    for (let k = 2; k <= pth.length && !pula; k++) {
+      vai(k);
+      const id = pth[k - 1].id, ultimo = k >= pth.length - 1;
+      await espera(NUVEM_MARCOS.has(id) ? 1500 : ultimo ? 1500 : 450);
+    }
+  } finally {
+    ouve.forEach(ev => removeEventListener(ev, para, { capture: true }));
+    if (stack.length !== pth.length || stack[stack.length - 1] !== pth[pth.length - 1]) { pushHistory(); vai(pth.length); }
+  }
 }
 function nuvemIrEu() {
   const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (!eu || !eu.pessoa) return;
