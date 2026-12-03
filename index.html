@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1603</title>
+<title>Conjuntos · 1604</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 
@@ -54030,9 +54030,18 @@ async function nuvemGaranteEu() {
     const fam = sob ? 'Família ' + sob : 'Família de ' + nome;
     if (!nuvemExiste(fam)) linhas.push(L(tNasce, 'Pessoas', fam, 'nasce'), L(tNasce, 'Pessoas', fam, 'é', '', '', '', 'tipo: família humana'));
     pid = nome; if (nuvemExiste(pid)) pid = nome + ' (' + (_nuvem.eu.email || 'usuário') + ')';
-    linhas.push(L(tNasce, fam, pid, 'nasce'), L(tNasce, fam, pid, 'é', '', '', '', 'tipo: pessoa'),
+    const ln = L(tNasce, fam, pid, 'nasce'); if (eu.foto) ln[12] = eu.foto;   // fix 1604: a foto do perfil
+    linhas.push(ln, L(tNasce, fam, pid, 'é', '', '', '', 'tipo: pessoa'),
       L(tNasce, fam, pid, 'é definido como', '', 'definição', 'Pessoa da ' + fam.replace(/^Família /, 'família ') + '; usuário do Conjuntos.'));
   }
+  // fix 1604 — as imagens vão junto: degrau do caminho (ou a própria pessoa) que já existe SEM foto ganha a do banco de origem
+  // (a pessoa: a foto do perfil), numa linha «aparece» na data em que ele nasce.
+  const semFoto = id => { const pth = findPathById(stack[0], id); if (!pth) return null; const n = pth[pth.length - 1];
+    try { if (fotosDe(n).length) return null; } catch (e) { return null; }
+    return { n, pai: pth.length > 1 ? (pth[pth.length - 2].isEverything ? 'Tudo' : pth[pth.length - 2].id) : 'Tudo' }; };
+  const poeFoto = (id, url) => { if (!url) return; const x = semFoto(id); if (!x) return; const lf = L(x.n.birthYear ?? tNasce, x.pai, id, 'aparece', 'si'); lf[12] = url; linhas.push(lf); };
+  NUVEM_CAMINHO.forEach(([id]) => poeFoto(id, NUVEM_CAMINHO_FOTO[id]));
+  poeFoto(pid, eu.foto);
   const pNo = nuvemExiste(pid) ? findPathById(stack[0], pid).slice(-1)[0] : null;
   const temFilho = tp => !!(pNo && (pNo.children || []).some(c => (c.classes || []).some(k => String(k.categoria || k.cat || '') === 'tipo' && String(k.nome || k.valor || k.classe || '') === tp)
     || new RegExp('^(f[ií]sico de|mente de|cidad[aã]o) ', 'i').test(c.name || c.id) && (c.name || c.id).toLowerCase().startsWith({ 'físico': 'físico', 'mente': 'mente', 'cidadão': 'cidadão' }[tp])));
