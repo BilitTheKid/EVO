@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1608</title>
+<title>Conjuntos · 1609</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -11484,6 +11484,10 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-estrela.abrindo .usr-av { animation: usr-pulsa 1s ease-in-out infinite; }
 @keyframes usr-pulsa { 50% { transform: scale(.92); opacity: .7; } }
 .usr-cantos { position: absolute; top: 16px; right: 20px; }
+/* fix 1609: nome e data de nascimento ao criar o perfil */
+.usr-rot { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .04em; color: rgba(220,225,255,.6); text-align: left; }
+.usr-rot input { color-scheme: dark; }
+.usr-pergunta { font-size: 18px; font-weight: 700; color: #eef1f8; text-align: center; margin-bottom: 4px; }
 /* fix 1607: logo no canto superior direito (clique = página inicial, os usuários) */
 .usr-logo-canto { position: absolute; top: 10px; left: 14px; width: 64px !important; height: 64px !important; padding: 0; border: 0; background: none; cursor: pointer; z-index: 3; transition: transform .2s ease, filter .2s ease; }
 .usr-logo-canto:hover { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(255,214,122,.45)); }
@@ -53744,7 +53748,8 @@ function nuvemEntraTela(msg, criar) {
     '<div class="usr-logo">' + evoLogo('e') + '</div>'
     + '<form class="usr-form" autocomplete="on">'
     + '<button type="button" class="usr-bt usr-google" data-ir="google"><b>G</b> entrar com Google</button><div class="usr-ou">ou</div>'
-    + (criar ? '<input name="nome" placeholder="seu nome" autocomplete="name" required>' : '')
+    + (criar ? '<input name="nome" placeholder="seu nome" autocomplete="name" required>'
+      + '<label class="usr-rot">data de nascimento<input name="nascimento" type="date" min="1900-01-01" max="' + nuvemHojeIso() + '" autocomplete="bday" required></label>' : '')
     + '<input name="email" type="email" placeholder="email" autocomplete="email" required>'
     + '<input name="senha" type="password" placeholder="senha" autocomplete="' + (criar ? 'new-password' : 'current-password') + '" minlength="6" required>'
     + '<button type="submit" class="usr-bt">' + (criar ? '✚ criar conta' : '▶ entrar') + '</button>'
@@ -53764,7 +53769,7 @@ function nuvemEntraTela(msg, criar) {
     e.preventDefault(); const d = new FormData(f), bt = f.querySelector('.usr-bt'); bt.disabled = true; m.textContent = '…';
     try {
       if (criar) {
-        const { data, error } = await _nuvem.sb.auth.signUp({ email: d.get('email'), password: d.get('senha'), options: { data: { nome: String(d.get('nome') || '').trim() }, emailRedirectTo: location.origin + location.pathname } });   // fix 1598
+        const { data, error } = await _nuvem.sb.auth.signUp({ email: d.get('email'), password: d.get('senha'), options: { data: { nome: String(d.get('nome') || '').trim(), nascimento: String(d.get('nascimento') || '') }, emailRedirectTo: location.origin + location.pathname } });   // fix 1598
         if (error) throw error;
         if (!data.session) { nuvemEntraTela('Conta criada. Confirme pelo link que chegou no seu email e depois entre.'); return; }
       } else {
@@ -53787,7 +53792,44 @@ async function nuvemDepoisDeEntrar() {
   const { data } = await _nuvem.sb.auth.getUser();
   _nuvem.eu = data && data.user ? data.user : null;
   if (!_nuvem.eu) { nuvemEntraTela(); return; }
+  if (!(await nuvemPerfilCompleto())) return;   // fix 1609
   await nuvemUsuarios();
+}
+// fix 1609 — Gabriel: «na hora do usuário criar um perfil ele tem que dizer o nome e a data de nascimento dele». Tudo tem
+// hora: a pessoa do usuário nasce na data dele (não na criação da conta). Perfil sem nome ou sem nascimento → esta tela,
+// obrigatória, antes de qualquer outra (vale para conta por email e pelo Google). Hora opcional (sem ela: meio-dia).
+function nuvemHojeIso() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function nuvemNascAno(iso) {   // «AAAA-MM-DDTHH:MM» → ano decimal do app
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(String(iso || '')); if (!m) return null;
+  return partsToYear(+m[1], +m[2], +m[3], m[4] != null ? +m[4] : 12, m[5] != null ? +m[5] : 0, 0);
+}
+async function nuvemPerfilCompleto() {
+  const { data: pf } = await _nuvem.sb.from('perfis').select('nome, nascimento').eq('id', _nuvem.eu.id).maybeSingle();
+  if (pf && String(pf.nome || '').trim() && nuvemNascAno(pf.nascimento) != null) return true;
+  const md = _nuvem.eu.user_metadata || {};
+  const nome0 = String((pf && pf.nome) || md.nome || md.full_name || md.name || '').trim();
+  const nasc0 = String((pf && pf.nascimento) || md.nascimento || ''), d0 = nasc0.slice(0, 10), h0 = nasc0.length > 10 ? nasc0.slice(11, 16) : '';
+  const t = nuvemTela('usr-entra', '<div class="usr-logo">' + evoLogo('p') + '</div>'
+    + '<form class="usr-form usr-perfil" autocomplete="on">'
+    + '<div class="usr-pergunta">Quem é você?</div>'
+    + '<input name="nome" placeholder="seu nome completo" autocomplete="name" required value="' + nuvemEsc(nome0) + '">'
+    + '<label class="usr-rot">data de nascimento<input name="data" type="date" min="1900-01-01" max="' + nuvemHojeIso() + '" autocomplete="bday" required value="' + nuvemEsc(d0) + '"></label>'
+    + '<label class="usr-rot">hora (se souber)<input name="hora" type="time" value="' + nuvemEsc(h0) + '"></label>'
+    + '<button type="submit" class="usr-bt">✓ pronto</button><div class="usr-msg"></div>'
+    + '<button type="button" class="usr-link fraco" data-ir="sair">sair</button></form>');
+  return await new Promise(res => {
+    const f = t.querySelector('form'), m = t.querySelector('.usr-msg');
+    t.querySelector('[data-ir="sair"]').onclick = async () => { await _nuvem.sb.auth.signOut(); _nuvem.eu = null; nuvemEntraTela(); res(false); };
+    f.onsubmit = async e => { e.preventDefault(); const d = new FormData(f), bt = f.querySelector('.usr-bt');
+      const nome = String(d.get('nome') || '').trim(), data = String(d.get('data') || ''), hora = String(d.get('hora') || '');
+      const nascimento = data + 'T' + (hora || '12:00'); const y = nuvemNascAno(nascimento);
+      if (!nome || y == null) { m.textContent = 'Falta o nome ou a data.'; return; }
+      if (data > nuvemHojeIso()) { m.textContent = 'A data de nascimento não pode estar no futuro.'; return; }
+      bt.disabled = true; m.textContent = '…';
+      const { error } = await _nuvem.sb.from('perfis').update({ nome, nascimento }).eq('id', _nuvem.eu.id);
+      if (error) { bt.disabled = false; m.textContent = error.message; return; }
+      res(true); };
+  });
 }
 function nuvemTamanho(b) { return b == null ? '' : b > 1048576 ? (b / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
 function nuvemQuando(s) { if (!s) return ''; const d = new Date(s); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
@@ -53809,7 +53851,7 @@ async function nuvemUsuarios() {
     const { error } = await _nuvem.sb.from('convidados').insert({ email: em });
     m.textContent = error ? (/duplicate/i.test(error.message) ? 'já estava convidado' : error.message) : 'convidado — mande o site para ele e peça para criar a conta com esse email';
     if (!error) fc.reset(); };
-  const { data, error } = await _nuvem.sb.from('perfis').select('id, nome, foto, nasce, arvore_bytes, arvore_gravada, pessoa').order('nasce');
+  const { data, error } = await _nuvem.sb.from('perfis').select('id, nome, foto, nasce, nascimento, arvore_bytes, arvore_gravada, pessoa').order('nasce');
   const box = t.querySelector('.usr-estrelas');
   if (error) { box.innerHTML = '<div class="usr-msg">' + nuvemEsc(error.message) + '</div>'; return; }
   _nuvem.perfis = data || [];
@@ -53987,8 +54029,8 @@ function nuvemMenu() {
     + '<span class="um-txt"><b>' + nuvemEsc(eu.nome) + '</b><i>' + nuvemEsc(_nuvem.eu.email || '') + '</i></span></div>';
   if (a) h += '<div class="db-status">' + (_nuvem.soLeitura ? '○ vendo a árvore de <b>' + nuvemEsc(a.nome) + '</b> — só leitura' : '● na sua árvore')
     + (a.arvore_bytes ? ' · ' + nuvemTamanho(a.arvore_bytes) + ' · ' + nuvemQuando(a.arvore_gravada) : '') + '</div>';
-  h += it('perfil', '✎', 'Meu perfil (nome e foto)')
-    + '<form class="um-form" data-f="perfil" hidden><input name="nome" placeholder="nome" value="' + nuvemEsc(eu.nome || '') + '" required><input name="foto" placeholder="link da foto (opcional)" value="' + nuvemEsc(eu.foto || '') + '"><button class="menu-item um-ok" type="submit">salvar</button></form>';
+  h += it('perfil', '✎', 'Meu perfil (nome, foto, nascimento)')
+    + '<form class="um-form" data-f="perfil" hidden><input name="nome" placeholder="nome" value="' + nuvemEsc(eu.nome || '') + '" required><input name="foto" placeholder="link da foto (opcional)" value="' + nuvemEsc(eu.foto || '') + '"><input name="data" type="date" title="data de nascimento" min="1900-01-01" max="' + nuvemHojeIso() + '" required value="' + nuvemEsc(String(eu.nascimento || '').slice(0, 10)) + '"><input name="hora" type="time" title="hora de nascimento (se souber)" value="' + nuvemEsc(String(eu.nascimento || '').slice(11, 16)) + '"><button class="menu-item um-ok" type="submit">salvar</button></form>';
   if (_nuvem.soLeitura || !a) h += it('minha', '🌳', 'Abrir a minha árvore');
   else if (eu.pessoa) h += it('eu', '👤', 'Eu na árvore', eu.pessoa);   // fix 1600
   h += it('usr', '👥', 'Usuários', 'o nível acima do Tudo: todos os perfis');
@@ -54035,11 +54077,13 @@ async function nuvemMenuAcao(n, el) {
     e.preventDefault(); e.stopPropagation(); const f = e.target, d = new FormData(f), msg = t => { const x = m.querySelector('.um-msg'); if (x) x.textContent = t; };
     if (f.dataset.f === 'perfil') {
       const v = { nome: String(d.get('nome') || '').trim(), foto: String(d.get('foto') || '').trim() || null }; if (!v.nome) return;
+      { const dt = String(d.get('data') || ''); if (dt) { if (dt > nuvemHojeIso()) { msg('a data de nascimento não pode estar no futuro'); return; } v.nascimento = dt + 'T' + (String(d.get('hora') || '') || '12:00'); } }   // fix 1609
       const { error } = await _nuvem.sb.from('perfis').update(v).eq('id', _nuvem.eu.id);
       if (error) { msg(error.message); return; }
       (_nuvem.perfis || []).forEach(p => { if (p.id === _nuvem.eu.id) Object.assign(p, v); });
       if (_nuvem.arvore && _nuvem.arvore.id === _nuvem.eu.id) Object.assign(_nuvem.arvore, v);
       const c = document.getElementById('usr-canto'); if (c) c._sig = null; nuvemCanto(); nuvemMenu(); msg('perfil salvo');
+      if (v.nascimento && nuvemMinha() && !_nuvem.soLeitura) nuvemGaranteEu().catch(e => console.warn('pessoa do usuário', e));   // fix 1609: a pessoa passa a nascer na data nova
     } else if (f.dataset.f === 'convida') {
       const em = String(d.get('email') || '').trim().toLowerCase();
       const { error } = await _nuvem.sb.from('convidados').insert({ email: em });
@@ -54069,7 +54113,7 @@ async function nuvemGaranteEu() {
   const linhas = [];
   const nome = String(eu.nome || _nuvem.eu.email.split('@')[0]).trim();
   let pid = eu.pessoa && nuvemExiste(eu.pessoa) ? eu.pessoa : null;
-  const tNasce = nuvemAnoDe(_nuvem.eu.created_at);
+  const tNasce = nuvemNascAno(eu.nascimento) ?? nuvemAnoDe(_nuvem.eu.created_at);   // fix 1609: a data de nascimento do perfil
   if (!pid) {
     NUVEM_CAMINHO.forEach(([id, pai, t]) => { if (nuvemExiste(id)) return; const lf = L(t, pai, id, 'nasce'); if (NUVEM_CAMINHO_FOTO[id]) lf[12] = NUVEM_CAMINHO_FOTO[id]; linhas.push(lf);
       if (id === 'Universo') linhas.push(L(t, pai, id, 'tem', '', 'era antes', 'AC'), L(t, pai, id, 'tem', '', 'era depois', 'DC'));   // o nosso calendário (fix 1542)
@@ -54098,14 +54142,44 @@ async function nuvemGaranteEu() {
     const t = nuvemExiste(pid) ? (findPathById(stack[0], pid).slice(-1)[0].birthYear ?? tNasce) : tNasce;
     linhas.push(L(t, pid, id, 'nasce'), L(t, pid, id, 'é', '', '', '', 'tipo: ' + tp));
   });
-  if (linhas.length) {
+  // fix 1609: a pessoa que já existia nascendo em outra hora (ex.: na criação da conta) passa a nascer na data do perfil —
+  // ela, o Físico, a Mente e o Cidadão; e a família, se nascia depois dela
+  let corrige = null;
+  if (pNo && eu.nascimento && pNo.birthYear != null && Math.abs(pNo.birthYear - tNasce) > 1 / 525960) {
+    const fNo = findPathById(stack[0], pid).slice(-2)[0], velha = pNo.birthYear;
+    corrige = { velha, nova: tNasce, ids: new Set([pid, 'Físico de ' + pid, 'Mente de ' + pid, 'Cidadão ' + pid]),
+      fam: fNo && !fNo.isEverything && fNo.birthYear != null && fNo.birthYear > tNasce ? { id: fNo.id, velha: fNo.birthYear } : null };
+    (pNo.children || []).forEach(c => { if (c.birthYear != null && Math.abs(c.birthYear - velha) < 1e-6) corrige.ids.add(c.id); });
+  }
+  if (linhas.length || corrige) {
     let base; try { base = buildDbCsv(); } catch (e) { console.warn(e); return; }
+    if (corrige) base = nuvemCorrigeNasc(base, corrige);
     const texto = base + linhas.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
     const ids = stack.map(n => n.id);
     await recarregaDoTexto(texto, { semEspelho: true }); _bancoAberto = true;
     _nuvem.fila = texto; await nuvemGrava();
   }
   if (eu.pessoa !== pid) { eu.pessoa = pid; if (_nuvem.arvore) _nuvem.arvore.pessoa = pid; await _nuvem.sb.from('perfis').update({ pessoa: pid }).eq('id', _nuvem.eu.id); }
+}
+function nuvemCelulas(l) {   // uma linha de CSV → células (aspas com "" dentro)
+  const out = []; let i = 0, c = '', q = false;
+  for (; i < l.length; i++) { const ch = l[i];
+    if (q) { if (ch === '"') { if (l[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { out.push(c); c = ''; } else c += ch; }
+  out.push(c); return out;
+}
+function nuvemCorrigeNasc(texto, k) {
+  const perto = (v, a) => { const x = parseFloat(v); return isFinite(x) && Math.abs(x - a) < 1e-6; };
+  return texto.split('\n').map(l => {
+    if (!l || l.charCodeAt(0) === 35) return l;
+    let hit = false; for (const id of k.ids) if (l.includes(id)) { hit = true; break; }
+    if (!hit && !(k.fam && l.includes(k.fam.id))) return l;
+    const cr = l.endsWith('\r'), c = nuvemCelulas(cr ? l.slice(0, -1) : l);
+    if (k.ids.has(c[4]) && perto(c[0], k.velha)) c[0] = String(k.nova);
+    else if (k.fam && c[4] === k.fam.id && perto(c[0], k.fam.velha)) c[0] = String(k.nova);
+    else return l;
+    return c.map(csvCell).join(',') + (cr ? '\r' : '');
+  }).join('\n');
 }
 // fix 1600 — Gabriel: «uma msg no início, algo filosófico, como se perguntasse se ela concorda que está no universo, na
 // terra... lúdico, mas real». Na primeira entrada na própria árvore: perguntas que descem pelo caminho dela (o MODELO:
