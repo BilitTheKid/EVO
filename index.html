@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1613</title>
+<title>Conjuntos · 1614</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -54115,6 +54115,57 @@ async function nuvemCola() {
   try { const pth = findPathById(stack[0], g.id); if (pth && pth.length > 1) { pushHistory(); stack = pth; currentTime = enterTimeFor(cur()); smartFrameView(); renderTicks(); render('in'); } } catch (e) {}
   nuvemBarra(true);
 }
+// fix 1614 — Gabriel: «não precisa colar, se a pessoa selecionar já tem que ir para a árvore dele automaticamente».
+// Na árvore de outra pessoa, «⧉ pegar» leva o sujeito visto (com tudo o que tem dentro e o caminho até ele) direto para a
+// MINHA árvore, no mesmo lugar: entra no que eu gravo (a minha camada, ou a árvore inteira se eu sou o dono do geral),
+// só com as linhas que eu ainda não tenho.
+async function nuvemPega() {
+  const X = cur(); if (!X || !_nuvem.soLeitura || !_nuvem.eu) return { ok: false, msg: '' };
+  const out = [], anc = [], raiz = X.isEverything;
+  gDbFotos = dbFotosIndice(X);
+  try { comIndicesFixos(() => {
+    const ctx = dbFatosComAutor(X);
+    if (!raiz) {
+      const pth = findPathById(stack[0], X.id) || [];
+      for (let i = 1; i < pth.length - 1; i++) { const A = pth[i], lug = dbPaiDe(A);   // o caminho: só a existência de cada degrau
+        anc.push([A.id, ...dbLinhas({ evtIni: A.birthYear ?? '', evento: A.evento || '', lugar: lug, sujeito: A.id, acao: A.birthYear != null ? VERBO_EXISTENCIA : '' })]); }
+      dbLinhasDoFilho(X, dbPaiDe(X), out, ctx);
+    }
+    collectDbRows(X, raiz ? 'Tudo' : X.id, out, ctx);
+    dbLinhasSobra(ctx, out); dbFotosSobra(out);
+  }); } finally { gDbFotos = null; gDbFotosSuj = null; }
+  const linhas = out.map(r => r.map(csvCell).join(','));
+  const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id) || { id: _nuvem.eu.id };
+  await nuvemGeralDono();
+  const souGeral = nuvemEhGeral(eu), G = souGeral ? null : await nuvemGeralTexto();
+  let base = nuvemCsvVazio();
+  if (eu.arvore_bytes) {
+    const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemCaminho(eu.id));
+    if (error) throw error;
+    base = await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  const tem = new Set(); for (const l of nuvemLinhas(base)) if (l) tem.add(nuvemHash(l));
+  // degrau do caminho que eu já tenho (na minha árvore ou no geral) não entra de novo
+  const jaTenho = id => { const k = ',' + csvCell(id) + ',' + VERBO_EXISTENCIA + ','; return base.includes(k) || !!(G && G.texto.includes(k)); };
+  const caminho = [];
+  anc.forEach(([id, ...rs]) => { if (!jaTenho(id)) rs.forEach(r => caminho.push(r.map(csvCell).join(','))); });
+  linhas.unshift(...caminho);
+  const novas = linhas.filter(l => { const h = nuvemHash(l); if (tem.has(h) || (G && G.H.has(h))) return false; tem.add(h); return true; });
+  if (!novas.length) return { ok: true, msg: '«' + (X.name || X.id) + '» já está na sua árvore' };
+  const texto = base.replace(/(\r?\n)*$/, '\r\n') + novas.join('\r\n') + '\r\n';
+  const gz = await new Response(new Blob([texto]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
+  const { error } = await _nuvem.sb.storage.from('arvores').upload(nuvemCaminho(eu.id), gz, { upsert: true, contentType: 'application/gzip', cacheControl: '0' });
+  if (error) throw error;
+  const agora = new Date().toISOString();
+  await _nuvem.sb.from('perfis').update({ arvore_bytes: gz.size, arvore_gravada: agora }).eq('id', eu.id);
+  eu.arvore_bytes = gz.size; eu.arvore_gravada = agora; if (souGeral) _nuvem.geralCache = null;
+  return { ok: true, msg: '✓ «' + (X.name || X.id) + '» foi para a sua árvore' };
+}
+function nuvemPegaBt(el, aviso) {
+  if (el) { el.disabled = true; el.textContent = '⧉ levando…'; }
+  nuvemPega().then(r => { if (aviso) aviso(r.msg); if (el) { el.textContent = r.msg ? '✓ na sua árvore' : '⧉ pegar'; } })
+    .catch(e => { console.warn('pegar', e); if (aviso) aviso('não foi: ' + (e && e.message || e)); if (el) { el.disabled = false; el.textContent = '⧉ pegar'; } });
+}
 // a barrinha do canto (junto do ⋯): de quem é a árvore · copiar / colar
 function nuvemBarra(forca) {
   if (!_nuvem.ativo) return;
@@ -54126,7 +54177,7 @@ function nuvemBarra(forca) {
   if (b && b.parentNode !== host) host.insertBefore(b, antes);
   if (!b) { b = document.createElement('div'); b.id = 'nuvem-barra'; host.insertBefore(b, antes);
     b.addEventListener('click', e => { const k = e.target.closest('[data-n]'); if (!k) return; e.stopPropagation();
-      if (k.dataset.n === 'usr') nuvemUsuarios(); else if (k.dataset.n === 'copia') nuvemCopia(); else if (k.dataset.n === 'cola') nuvemCola(); else if (k.dataset.n === 'larga') { _nuvem.galho = null; nuvemBarra(true); } else if (k.dataset.n === 'traz') nuvemTraz(); }); }
+      if (k.dataset.n === 'usr') nuvemUsuarios(); else if (k.dataset.n === 'copia') nuvemPegaBt(k); else if (k.dataset.n === 'cola') nuvemCola(); else if (k.dataset.n === 'larga') { _nuvem.galho = null; nuvemBarra(true); } else if (k.dataset.n === 'traz') nuvemTraz(); }); }
   const X = cur(), a = _nuvem.arvore;
   const sig = [a && a.id, X && X.id, _nuvem.galho && _nuvem.galho.id, _nuvem.soLeitura, (stack[0].children || []).length].join('|');
   if (!forca && b._sig === sig) return; b._sig = sig;
@@ -54134,9 +54185,9 @@ function nuvemBarra(forca) {
   const nomeX = X ? (X.isEverything ? 'Tudo' : (X.name || X.id)) : '';
   nuvemCanto();
   let h = '';
-  if (_nuvem.soLeitura) h += '<button type="button" class="nb-acao" data-n="copia" title="copiar «' + nuvemEsc(nomeX) + '» com tudo o que tem dentro, para colar na sua árvore">⧉ copiar</button>';
+  if (_nuvem.soLeitura) h += '<button type="button" class="nb-acao" data-n="copia" title="levar «' + nuvemEsc(nomeX) + '», com tudo o que tem dentro, para a sua árvore (no mesmo lugar)">⧉ pegar</button>';
   if (!_nuvem.soLeitura && !(stack[0].children || []).length) h += '<button type="button" class="nb-acao" data-n="traz" title="trazer um BANCO.csv.gz do computador para a sua árvore">⇪ trazer arquivo</button>';
-  if (_nuvem.galho) h += _nuvem.soLeitura
+  if (false) h += _nuvem.soLeitura
     ? '<span class="nb-galho" title="copiado — volte à sua árvore e cole onde quiser">⧉ ' + nuvemEsc(_nuvem.galho.nome) + '</span>'
     : '<button type="button" class="nb-acao cola" data-n="cola" title="colar «' + nuvemEsc(_nuvem.galho.nome) + '» (da árvore de ' + nuvemEsc(_nuvem.galho.de) + ') dentro de «' + nuvemEsc(nomeX) + '»">📋 colar ' + nuvemEsc(_nuvem.galho.nome) + '</button><button type="button" class="nb-x" data-n="larga" title="esquecer o galho copiado">✕</button>';
   b.innerHTML = h;
@@ -54188,9 +54239,9 @@ function nuvemMenu() {
   if (a && !_nuvem.soLeitura) h += it('intro', '✦', 'Rever a apresentação');
   h += it('convida', '✉', 'Convidar um amigo')
     + '<form class="um-form" data-f="convida" hidden><input name="email" type="email" placeholder="email do amigo" required><button class="menu-item um-ok" type="submit">convidar</button></form>';
-  if (_nuvem.soLeitura && X) h += it('copia', '⧉', 'Copiar «' + nuvemEsc(nomeX) + '» para a minha árvore');
-  if (_nuvem.galho && !_nuvem.soLeitura) h += it('cola', '📋', 'Colar «' + nuvemEsc(_nuvem.galho.nome) + '» aqui', 'dentro de «' + nomeX + '»') + it('larga', '✕', 'Esquecer o galho copiado');
-  else if (_nuvem.galho) h += '<div class="db-status">⧉ copiado: ' + nuvemEsc(_nuvem.galho.nome) + ' — abra a sua árvore para colar</div>';
+  if (_nuvem.soLeitura && X) h += it('copia', '⧉', 'Pegar «' + nuvemEsc(nomeX) + '» para a minha árvore', 'vai direto, no mesmo lugar');
+  if (false) h += it('cola', '📋', 'Colar «' + nuvemEsc(_nuvem.galho.nome) + '» aqui', 'dentro de «' + nomeX + '»') + it('larga', '✕', 'Esquecer o galho copiado');
+  else if (false) h += '<div class="db-status">⧉ copiado: ' + nuvemEsc(_nuvem.galho.nome) + ' — abra a sua árvore para colar</div>';
   if (a) h += it('baixa', '⬇', (_nuvem.soLeitura ? 'Baixar esta árvore' : 'Baixar a minha árvore') + ' (BANCO.csv.gz)');
   if (a && !_nuvem.soLeitura) h += it('traz', '⇪', 'Trazer um BANCO.csv.gz', 'substitui a sua árvore inteira pelo arquivo escolhido');
   h += it('sair', '⎋', 'Sair') + '<div class="um-msg"></div>';
@@ -54204,7 +54255,7 @@ async function nuvemMenuAcao(n, el) {
   if (n === 'eu') { fecha(); nuvemIrEu(); return; }
   if (n === 'intro') { fecha(); nuvemIntro(); return; }
   if (n === 'minha') { fecha(); const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id); if (eu) nuvemAbre(eu); else nuvemUsuarios(); return; }
-  if (n === 'copia') { nuvemCopia(); nuvemMenu(); msg('copiado — abra a sua árvore e cole onde quiser'); return; }
+  if (n === 'copia') { msg('levando…'); nuvemPegaBt(null, msg); return; }   // fix 1614
   if (n === 'cola') { fecha(); nuvemCola(); return; }
   if (n === 'larga') { _nuvem.galho = null; nuvemBarra(true); nuvemMenu(); return; }
   if (n === 'traz') { fecha(); nuvemTraz(); return; }
