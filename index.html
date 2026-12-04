@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1611</title>
+<title>Conjuntos · 1612</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -15705,7 +15705,7 @@ function midiaMiniatura(p, aoFalhar) {
   if (ehLinkWeb(u, p)) { const el = document.createElement('span'); el.className = 'midia-yt-busca midia-link'; el.textContent = '🔗 ' + linkSite(u); return el; }   // fix 1574
   if (!ehVideo(p)) {
     const im = document.createElement('img');
-    im.src = u; im.alt = ''; im.loading = 'lazy'; im.draggable = false;
+    im.src = fotoSrc(u); im.alt = ''; im.loading = 'lazy'; im.draggable = false;
     if (aoFalhar) im.addEventListener('error', aoFalhar);
     return im;
   }
@@ -15726,6 +15726,64 @@ function midiaMiniatura(p, aoFalhar) {
   return w;
 }
 function fotoUrl(p) { return String(p.val || '').trim(); }
+// fix 1612 — fotos mais rápidas (modelo, vale para toda foto do Commons na tela): `Special:FilePath/<arquivo>` redireciona
+// (um pedido a mais por foto) e devolve a imagem grande. Na tela pedimos direto a MINIATURA do upload.wikimedia.org, no
+// tamanho padrão do Commons (330 nos cards pequenos, 500 nas capas). O banco não muda (o endereço guardado é o de sempre);
+// se a miniatura falhar (ex.: original menor que a largura), volta ao endereço original sozinha e não tenta mais.
+// GIF fica como está (a miniatura de GIF grande pode perder a animação).
+const _md5 = (() => {
+  const K = [], S = [7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  for (let i = 0; i < 64; i++) K[i] = (Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
+  return str => {
+    const b = new TextEncoder().encode(str), n = b.length, L = (((n + 8) >> 6) + 1) * 16, w = new Int32Array(L);
+    for (let i = 0; i < n; i++) w[i >> 2] |= b[i] << ((i % 4) * 8);
+    w[n >> 2] |= 0x80 << ((n % 4) * 8); w[L - 2] = n * 8;
+    let a0 = 0x67452301, b0 = 0xefcdab89 | 0, c0 = 0x98badcfe | 0, d0 = 0x10325476;
+    for (let o = 0; o < L; o += 16) {
+      let A = a0, B = b0, C = c0, D = d0;
+      for (let i = 0; i < 64; i++) {
+        let F, g;
+        if (i < 16) { F = (B & C) | (~B & D); g = i; }
+        else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+        else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+        const s = S[(i >> 4) * 4 + (i % 4)], t = (A + F + K[i] + w[o + g]) | 0;
+        A = D; D = C; C = B; B = (B + ((t << s) | (t >>> (32 - s)))) | 0;
+      }
+      a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+    }
+    let h = ''; for (const v of [a0, b0, c0, d0]) for (let i = 0; i < 4; i++) h += ((v >>> (i * 8)) & 255).toString(16).padStart(2, '0');
+    return h;
+  };
+})();
+const _fotoMini = new Map(), _fotoMiniOrig = new Map(), _fotoMiniRuim = new Set();
+const FOTO_FP_RX = /^https?:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?#]+)/i;
+function fotoSrc(u, w) {
+  u = String(u || ''); w = w || 330;
+  if (!u || _fotoMiniRuim.has(u)) return u;
+  const k = w + '|' + u; let r = _fotoMini.get(k);
+  if (r !== undefined) return r;
+  r = u;
+  const m = u.match(FOTO_FP_RX);
+  if (m) {
+    let nome = m[1]; try { nome = decodeURIComponent(nome); } catch (_) {}
+    nome = nome.replace(/ /g, '_'); nome = nome.charAt(0).toUpperCase() + nome.slice(1);
+    const ext = (nome.match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
+    if (/^(jpe?g|png|svg|webp)$/.test(ext)) {
+      const h = _md5(nome), e = encodeURIComponent(nome);
+      r = 'https://upload.wikimedia.org/wikipedia/commons/thumb/' + h[0] + '/' + h.slice(0, 2) + '/' + e + '/' + w + 'px-' + e + (ext === 'svg' ? '.png' : '');
+      _fotoMiniOrig.set(r, u);
+    }
+  }
+  _fotoMini.set(k, r); return r;
+}
+// a miniatura falhou → marca o original como «sem miniatura» e devolve o original (ou '' se não era miniatura)
+function fotoSrcFalhou(src) { const o = _fotoMiniOrig.get(src); if (!o) return ''; _fotoMiniRuim.add(o); return o; }
+// fundo (background-image): não há erro a escutar, então a miniatura é testada à parte e, se falhar, o fundo volta ao original
+function fotoFundo(u, aplica, w) {
+  const s = fotoSrc(u, w || 500); aplica(s);
+  if (s !== u) { const t = new Image(); t.onerror = () => { const o = fotoSrcFalhou(s); if (o) aplica(o); }; t.src = s; }
+}
 function fotoLegenda(p) { return String(p.unit || '').trim(); }
 // a capa é a foto VIGENTE no instante atual. Se nenhuma vale agora (todas
 // futuras, ou todas de antes com fim marcado), mostra a última que valeu — uma
@@ -15790,7 +15848,7 @@ function feVcMiniaturas(nos, t) {
   if (!itens.length) return null;
   const box = document.createElement('span'); box.className = 'fe-vc-fotos'; box.dataset.w = itens.length * 46 - 4;
   itens.forEach(([n, u]) => {
-    const i = document.createElement('img'); i.className = 'fe-vc-foto'; i.src = u; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.draggable = false;
+    const i = document.createElement('img'); i.className = 'fe-vc-foto'; i.src = fotoSrc(u); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.draggable = false;
     i.title = n.name || ''; i.dataset.clica = '1';
     i.addEventListener('error', () => i.remove());
     i.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); feIrParaNo(n, t); });
@@ -15807,7 +15865,7 @@ function feVcRelacao(a, b, t, verbo) {
     const ok = u && !SKFB_RX.test(u) && !MOL3D_RX.test(u) && !YT_BUSCA_RX.test(u) && !(typeof WIKI_PAGINA_RX !== 'undefined' && WIKI_PAGINA_RX.test(u));
     const el = document.createElement(ok ? 'img' : 'span');
     el.className = 'fe-vc-foto' + (ok ? '' : ' sem');
-    if (ok) { el.src = u; el.alt = ''; el.loading = 'lazy'; el.decoding = 'async'; el.draggable = false;
+    if (ok) { el.src = fotoSrc(u); el.alt = ''; el.loading = 'lazy'; el.decoding = 'async'; el.draggable = false;
       el.addEventListener('error', () => { const s = document.createElement('span'); s.className = 'fe-vc-foto sem'; s.innerHTML = feIconeLeve(n); s.title = n.name || ''; s.addEventListener('click', ir); el.replaceWith(s); }); }
     else el.innerHTML = feIconeLeve(n);
     el.title = n.name || ''; el.dataset.clica = '1';
@@ -15880,7 +15938,7 @@ function feCapaHtml(node) {
   // mais de uma, então o mesmo canto responde "tem álbum" e "quantas".
   return `<span class="fe-capa" data-capa="${node.id}" title="${esc(leg)} — clique para entrar em ${esc(node.name || '')}">`
        + ico
-       + `<img src="${esc(fotoUrl(f))}" alt="" loading="lazy" draggable="false">`
+       + `<img src="${esc(fotoSrc(fotoUrl(f), 500))}" alt="" loading="lazy" draggable="false">`
        + (_m3 ? `<i class="fe-capa-3d" data-u3d="${esc(fotoUrl(_m3))}" title="ver o modelo 3D — arraste para girar">3D</i>` : '')
        + `<i class="fe-capa-album" title="abrir a galeria${n > 1 ? ` · ${n} itens` : ''}">🖼`
        + (n > 1 ? `<b>${n}</b>` : '') + `</i></span>`;
@@ -16402,6 +16460,8 @@ const IMG_TENTA = [1500, 4000, 9000];
 document.addEventListener('error', e => {
   const im = e.target;
   if (!im || im.tagName !== 'IMG' || !im.closest) return;
+  { const o = fotoSrcFalhou(im.getAttribute('src') || '');   // fix 1612: a miniatura falhou → o endereço original
+    if (o) { e.stopImmediatePropagation(); delete im.dataset.tenta; delete im.dataset.src0; im.src = o; return; } }
   const n = +(im.dataset.tenta || 0), u0 = im.dataset.src0 || im.getAttribute('src') || '';
   if (n < IMG_TENTA.length && /^https?:/i.test(u0)) {
     im.dataset.tenta = n + 1; im.dataset.src0 = u0;
@@ -16661,7 +16721,7 @@ function feMakePropPill(p, system) {
     it.classList.add('foto');
     it.dataset.capa = 'pill';
     const im = document.createElement('img');
-    im.src = fotoUrl(p); im.alt = ''; im.loading = 'lazy'; im.draggable = false;
+    im.src = fotoSrc(fotoUrl(p)); im.alt = ''; im.loading = 'lazy'; im.draggable = false;
     const lg = document.createElement('span'); lg.className = 'fe-pk';
     lg.textContent = /^capa$/i.test(String(p.name || '').trim()) ? 'capa' : (fotoLegenda(p) || 'foto');
     it.appendChild(im); it.appendChild(lg);
@@ -18680,7 +18740,7 @@ function feVidaCards(inside, X, opc) {   // fix 1203: opc.abaixo = embaixo dos e
           else if (c.objTxt) alvo = caixa('txt', esc(c.objTxt), '', null);
           else if (c.foto) {   // fix 1533: a foto é o complemento («aparece na foto …»)
             const f0 = c.foto, lgd = vidaFotoTxt(c), u = fotoUrl(f0), ok = okFoto(u) && !(typeof ehVideo === 'function' && ehVideo(f0));
-            alvo = caixa('foto', (ok ? '<img alt="" loading="lazy" decoding="async" draggable="false" src="' + esc(u) + '">' : '<span class="fe-vf-ico">🖼</span>') + '<b>' + esc(lgd || 'foto') + '</b>', 'abrir a foto', () => abrirFotoGrande(u, lgd, f0.atYear));
+            alvo = caixa('foto', (ok ? '<img alt="" loading="lazy" decoding="async" draggable="false" src="' + esc(fotoSrc(u)) + '">' : '<span class="fe-vf-ico">🖼</span>') + '<b>' + esc(lgd || 'foto') + '</b>', 'abrir a foto', () => abrirFotoGrande(u, lgd, f0.atYear));
             const im = alvo.querySelector('img'); if (im) im.addEventListener('error', () => { const sp = document.createElement('span'); sp.className = 'fe-vf-ico'; sp.textContent = '🖼'; im.replaceWith(sp); });
             if (c.verbo === 'aparece') rot = 'aparece na foto';
           } else { alvo = caixa('ac', '<i>➤</i>' + esc(vTxt), 'o que ' + X.name + ' faz', null); rot = ''; }   // verbo sem objeto: o próprio verbo é o nó
@@ -18757,7 +18817,7 @@ function feVidaCards(inside, X, opc) {   // fix 1203: opc.abaixo = embaixo dos e
           let u = ''; try { const f = fotoCapaEm(X, m.t); u = f ? fotoUrl(f) : ''; } catch (_) {}
           if (u && (SKFB_RX.test(u) || MOL3D_RX.test(u) || YT_BUSCA_RX.test(u) || WIKI_PAGINA_RX.test(u) || VIDEO_URL_RX.test(u))) u = '';
           const marco = alvo._pe && alvo._pe.querySelector(':scope > .vf-marco'), idade = alvo._pe && alvo._pe.querySelector(':scope > .vf-idade');
-          k.innerHTML = (u ? '<img class="vf-tit-foto" alt="" decoding="async" draggable="false" src="' + esc(u) + '">' : '<span class="vf-tit-foto vazio">◱</span>')
+          k.innerHTML = (u ? '<img class="vf-tit-foto" alt="" decoding="async" draggable="false" src="' + esc(fotoSrc(u)) + '">' : '<span class="vf-tit-foto vazio">◱</span>')
             + '<span class="vf-tit-tx"><b>' + esc(X.name || '—') + '</b><span>em ' + esc(tempoNaPrecisao(m.t, gapM(m.t))) + '</span>'
             + (marco || idade ? '<small>' + esc(((marco && marco.textContent) || '') + (marco && idade ? ' · ' : '') + ((idade && idade.textContent) || '')) + '</small>' : '') + '</span>';
           k.title = X.name + ' em ' + formatFull(m.t) + ' — levar a lupa até aqui';
@@ -21710,7 +21770,7 @@ function feBuildInside(node, isSelf) {
     const capaDoFundo = fotoCapa(el);
     if (capaDoFundo) {
       const u = String(fotoUrl(capaDoFundo) || '').replace(/"/g, '%22');
-      if (u) chip.style.setProperty('--card-foto', `url("${u}")`);
+      if (u) fotoFundo(u, v => chip.style.setProperty('--card-foto', `url("${v.replace(/"/g, '%22')}")`));
     }
     if (feIsMatch(el)) chip.classList.add('fe-match');
     feMarcaAchado(chip, el);   // fix 566
@@ -27164,10 +27224,10 @@ function hiZoomCena(c) {
   const card = (n, cls) => {
     const d = document.createElement('div'); d.className = 'hi-zc ' + cls;
     const f = fotoCapa(n), u = f && !ehVideo(f) ? fotoUrl(f) : '';
-    if (u && cls === 'fora') { const fu = document.createElement('div'); fu.className = 'hi-zfundo'; fu.style.backgroundImage = 'url("' + u.replace(/"/g, '%22') + '")'; d.appendChild(fu); }
+    if (u && cls === 'fora') { const fu = document.createElement('div'); fu.className = 'hi-zfundo'; fotoFundo(u, v => { fu.style.backgroundImage = 'url("' + v.replace(/"/g, '%22') + '")'; }); d.appendChild(fu); }
     const cab = document.createElement('div'); cab.className = 'hi-zcab';
     const im = document.createElement('span'); im.className = 'hi-zimg';
-    if (u) { const i = document.createElement('img'); i.src = u; i.alt = ''; i.draggable = false; i.addEventListener('error', () => { im.innerHTML = feIconeSVG(n); }); im.appendChild(i); }
+    if (u) { const i = document.createElement('img'); i.src = fotoSrc(u); i.alt = ''; i.draggable = false; i.addEventListener('error', () => { im.innerHTML = feIconeSVG(n); }); im.appendChild(i); }
     else im.innerHTML = feIconeSVG(n);
     const nm = document.createElement('span'); nm.className = 'hi-znome'; nm.textContent = n.name; nm.title = 'entrar em ' + n.name;
     nm.addEventListener('click', e => { e.preventDefault(); hiEntra(n); });
@@ -27274,7 +27334,7 @@ function hiFotoDoDia(c) {
   const fs = hiFotosDoDia(c);
   box.hidden = !fs.length;
   fs.slice(0, 3).forEach((f, k) => {
-    const im = document.createElement('img'); im.src = fotoUrl(f); im.alt = fotoLegenda(f); im.loading = 'eager'; im.draggable = false;
+    const im = document.createElement('img'); im.src = fotoSrc(fotoUrl(f)); im.alt = fotoLegenda(f); im.loading = 'eager'; im.draggable = false;
     im.title = (fotoLegenda(f) || 'foto') + ' · ' + formatFull(propStart(f)).split(' ')[0];
     im.style.animationDelay = (k * 150) + 'ms';
     im.addEventListener('error', () => { im.remove(); if (!box.children.length) box.hidden = true; });
@@ -31548,7 +31608,7 @@ function dispDonoMostra(d, alvo) {
   const foto = (typeof fotosDe === 'function') ? fotosDe(d)[0] : null;
   const nK = (d.children || []).length;
   h += '<div class="dsp-dono-cab">'
-    + (foto ? '<img class="dsp-dono-foto" alt="" src="' + esc(fotoUrl(foto)) + '">' : '<span class="dsp-dono-ico">' + feIconeSVG(d) + '</span>')
+    + (foto ? '<img class="dsp-dono-foto" alt="" src="' + esc(fotoSrc(fotoUrl(foto))) + '">' : '<span class="dsp-dono-ico">' + feIconeSVG(d) + '</span>')
     + '<div class="dsp-dono-tit"><b>' + esc(d.name || '—') + '</b>'
     + '<span>' + nK + (nK === 1 ? ' elemento dentro' : ' elementos dentro') + '</span></div></div>';
   // o elemento INTEIRO (não só o que casa a busca): propriedades vigentes agora, classes, ações
@@ -45163,9 +45223,9 @@ function tlsFantasmaPoe(dot) {
   const mx = document.querySelector('#grid .fe-matrix'); if (!mx) return;
   const f = fotoCapa(n), u = f && !ehVideo(f) ? fotoUrl(f) : '';
   const el = document.createElement('div'); el.className = 'fe-chip fe-fantasma';
-  if (u) el.style.setProperty('--card-foto', 'url("' + u.replace(/"/g, '%22') + '")');
+  if (u) fotoFundo(u, v => el.style.setProperty('--card-foto', 'url("' + v.replace(/"/g, '%22') + '")'));
   el.innerHTML = '<div class="fe-chip-head"><span class="pg-life">☆</span><span class="fe-capa' + (u ? '' : ' sem-imagem') + '">'
-    + feIconeSVG(n) + (u ? '<img src="' + esc(u) + '" alt="" draggable="false" onerror="this.remove()">' : '') + '</span>'
+    + feIconeSVG(n) + (u ? '<img src="' + esc(fotoSrc(u, 500)) + '" alt="" draggable="false" onerror="this.remove()">' : '') + '</span>'
     + '<span class="fe-nn">' + esc(n.name || '') + '</span></div>'
     + '<div class="fe-fantasma-selo">ainda não nasceu · surge em ' + esc(formatYear(n.birthYear)) + '</div>';
   const q = mx.querySelector(':scope > .fe-vcard-q');
@@ -47084,7 +47144,7 @@ function tlsAbreGrupo(dot, reabre) {
   const N = itens.length;   // (a constelação antiga deu lugar ao zoom da timeline — fix 863)
   const cartao = (n, k) => {
     const f = fotoCapa(n);
-    const capa = f ? '<img src="' + esc(fotoUrl(f)) + '" alt="" loading="lazy" draggable="false" onerror="this.remove()">' : '';
+    const capa = f ? '<img src="' + esc(fotoSrc(fotoUrl(f))) + '" alt="" loading="lazy" draggable="false" onerror="this.remove()">' : '';
     const st = estado(n);
     return '<button type="button" class="ceu-it ' + st + '" data-id="' + esc(n.id) + '" data-k="' + k + '" title="entrar em ' + esc(n.name || '') + '">'
       + '<span class="ceu-capa">' + feIconeSVG(n) + capa + '</span>'
@@ -47224,7 +47284,7 @@ function tlsAbreGrupo(dot, reabre) {
           const g = b.querySelector('.ceu-st'); if (g) g.textContent = st === 'porvir' ? '☆' : st === 'findo' ? '✦' : '★'; }
         const im = b.querySelector('.ceu-capa img'); if (!im) return;
         const ct = currentTime; let f; currentTime = t; try { f = fotoCapa(n); } finally { currentTime = ct; }
-        const u = f ? fotoUrl(f) : ''; if (u && im.getAttribute('src') !== u) im.setAttribute('src', u);
+        const u = f ? fotoSrc(fotoUrl(f)) : ''; if (u && im.getAttribute('src') !== u) im.setAttribute('src', u);
       });
       let raf = 0, tAlvo = null;
       zl.addEventListener('pointermove', e => {
@@ -50708,7 +50768,7 @@ function capaFunde(im, novo) {
     let a = null; try { a = velha.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 620, easing: 'ease-out' }); } catch (_) {}
     if (a) a.onfinish = a.oncancel = () => velha.remove(); else velha.remove();
   };
-  pre.onerror = () => { if (im._indo === novo) im._indo = null; };
+  pre.onerror = () => { if (im._indo !== novo) return; im._indo = null; const o = fotoSrcFalhou(novo); if (o) capaFunde(im, o); };   // fix 1612
   pre.src = novo;
 }
 let _tempoLeveEm = 0;
@@ -50815,7 +50875,7 @@ function tempoLeveCards(daPrev) {
     valorCardAtualiza(c, n);   // fix 1491: o valor da propriedade pesquisada acompanha o instante (grade, árvore, prévia)
     const im = c.querySelector(':scope > .fe-chip-head .fe-capa > img, :scope .fe-capa > img:not(.capa-saindo)'); if (!im) return;
     let f = null; try { f = fotoCapa(n); } catch (_) {}
-    const u = f && !ehVideo(f) ? fotoUrl(f) : ''; if (!u) return;
+    const u = f && !ehVideo(f) ? fotoSrc(fotoUrl(f), 500) : ''; if (!u) return;
     const atual = im._indo || im.dataset.src0 || im.getAttribute('src') || '';
     if (u !== atual) { _capaUlt.set(n, u); capaFunde(im, u); }
   });
