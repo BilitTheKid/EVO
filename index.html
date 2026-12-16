@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1616</title>
+<title>Conjuntos · 1617</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -54009,8 +54009,15 @@ async function nuvemGeralTexto(v) {   // o texto do geral + o conjunto dos hashe
   const chave = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
   const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, chave, b.subarray(12));
   const texto = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  const H = new Set(); for (const l of nuvemLinhas(texto)) if (l) H.add(nuvemHash(l));
-  return (_nuvem.geralCache = { versao: v.geral, quando: v.quando, texto, H });
+  const H = new Set(), W = new Map(); for (const l of nuvemLinhas(texto)) if (l) { const h = nuvemHash(l); H.add(h); if (l.includes('.wikipedia.org/wiki/')) { const k = nuvemSemFoto(l); if (k != null) W.set(k, h); } }
+  return (_nuvem.geralCache = { versao: v.geral, quando: v.quando, texto, H, W });
+}
+// fix 1617: o app troca o link da página da Wikipédia pela foto que achou nela. Isso não é edição da pessoa: a linha é a mesma do geral
+function nuvemSemFoto(l) { const c = nuvemCelulas(l); return c[5] === 'nasce' && c[12] ? nuvemHash(c.slice(0, 12).join('\u0001')) : null; }
+function nuvemDoGeral(G, l) {   // o hash da linha do geral que esta linha é (ou undefined)
+  const h = nuvemHash(l); if (G.H.has(h)) return h;
+  if (l.includes('?utm_')) { const q = nuvemHash(l.replace(/\?utm_[^,"]*/g, '')); if (G.H.has(q)) return q; }
+  return G.W.size && l.includes('wikimedia.org/') ? G.W.get(nuvemSemFoto(l)) : undefined;
 }
 // as linhas do geral que a pessoa tirou (ou trocou) na árvore dela: hashes, num arquivo ao lado da camada
 function nuvemTiradasCaminho(id) { return id + '/TIRADAS.json'; }
@@ -54019,11 +54026,11 @@ async function nuvemTiradas(id) {
   const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemTiradasCaminho(id)); if (error) throw error;
   return JSON.parse(await data.text());
 }
-function nuvemFaltam(csv) { const G = _nuvem.G, t = new Set(G.H); for (const l of nuvemLinhas(csv)) if (l) t.delete(nuvemHash(l)); return t; }
+function nuvemFaltam(csv) { const G = _nuvem.G, t = new Set(G.H); for (const l of nuvemLinhas(csv)) if (l) { const h = nuvemDoGeral(G, l); if (h !== undefined) t.delete(h); } return t; }
 function nuvemJunta(G, camada, tiradas) {   // o geral + as linhas da camada que ele não tem (sem cabeçalho e sem o caminho até Pessoas)
   const caminho = new Set(NUVEM_CAMINHO.map(c => c[0])), out = [];
   nuvemLinhas(camada).slice(2).forEach(l => {
-    if (!l || G.H.has(nuvemHash(l))) return;
+    if (!l || nuvemDoGeral(G, l) !== undefined) return;
     const c = nuvemCelulas(l);   // as linhas que o nuvemGaranteEu escreveu no caminho (o geral já tem esses degraus)
     if (caminho.has(c[4]) && (c[5] === 'nasce' || (c[5] === 'tem' && /^era (antes|depois)$/.test(c[8])) || (c[5] === 'aparece' && c[6] === 'si'))) return;
     out.push(l);
@@ -54035,7 +54042,7 @@ function nuvemJunta(G, camada, tiradas) {   // o geral + as linhas da camada que
 function nuvemCamada(csv) {   // o que sobe de uma árvore que mora no geral: cabeçalho + só as linhas que não são do geral
   const G = _nuvem.G; if (!G) return csv;   // fix 1616: o geral com que ESTA árvore foi aberta (o mais novo pode já ter chegado)
   const L = nuvemLinhas(csv), out = L.slice(0, 2);
-  for (let i = 2; i < L.length; i++) if (L[i] && !G.H.has(nuvemHash(L[i]))) out.push(L[i]);
+  for (let i = 2; i < L.length; i++) if (L[i] && nuvemDoGeral(G, L[i]) === undefined) out.push(L[i]);
   return out.join('\r\n') + '\r\n';
 }
 // ── abrir a árvore de alguém ─────────────────────────────────────────
