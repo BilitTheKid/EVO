@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1615</title>
+<title>Conjuntos · 1616</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -11442,6 +11442,7 @@ body.rel-aberta #grid { visibility: hidden; }
 .usr-bt:disabled { opacity: .5; cursor: default; }
 .usr-link { background: none; border: 0; color: #bcd0ff; font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .usr-link.fraco { color: rgba(220,225,255,.4); font-size: 11.5px; }
+#nuvem-novo { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 99999; cursor: pointer; background: #14352a; }   /* fix 1616 */
 .usr-ok { padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(74,222,128,.7); background: rgba(74,222,128,.14); color: #bbf7d0; font-size: 14px; font-weight: 700; box-shadow: 0 0 22px rgba(74,222,128,.25); }
 .ui-fundo { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .ui-fundo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, rgba(5,6,13,.35) 0%, rgba(5,6,13,.72) 55%, rgba(5,6,13,.92) 100%); }
@@ -53800,7 +53801,16 @@ var _nuvem = { ativo: false, sb: null, eu: null, perfis: [], arvore: null, soLei
 // fix 1605 — o logo EVO (noite azul): animado nas telas de entrada (zoom dos círculos, estrela, o tempo correndo na linha)
 function evoLogo(id) { return '<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="GID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19223b"/><stop offset="1" stop-color="#0d1324"/></linearGradient><clipPath id="GIDc"><rect x="20" y="96" width="120" height="20"/></clipPath></defs><rect width="160" height="160" rx="34" fill="url(#GID)"/><line x1="22" y1="106" x2="138" y2="106" stroke="#8ea0c9" stroke-width="2.2" stroke-linecap="round"/><g clip-path="url(#GIDc)"><g class="evo-tempo"><circle cx="-4" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="8" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="20" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="32" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="44" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="56" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="68" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="80" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="92" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="104" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="116" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="128" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="140" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="152" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="164" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="176" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/><circle cx="188" cy="106" r="1.4" fill="#b9c3dd" opacity=".75"/></g></g><circle class="evo-c evo-c1" cx="80" cy="62" r="44" fill="none" stroke="#b9c3dd" stroke-width="2" opacity="1"/><circle class="evo-c evo-c2" cx="80" cy="76" r="30" fill="none" stroke="#b9c3dd" stroke-width="2" opacity="1"/><circle class="evo-c evo-c3" cx="80" cy="88" r="18" fill="none" stroke="#b9c3dd" stroke-width="2.2"/><polygon class="evo-estrela" points="80.0,79.0 82.6,85.4 89.5,85.9 84.3,90.4 85.9,97.1 80.0,93.5 74.1,97.1 75.7,90.4 70.5,85.9 77.4,85.4" fill="#cfa64f"/><circle class="evo-agora" cx="80" cy="106" r="3.8" fill="#9cc7ad"/><text x="80" y="138" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="22" letter-spacing="6" fill="#eef1f8">EVO</text></svg>'.replace(/GID/g, 'evo' + (id || Math.random().toString(36).slice(2, 7))); }
 function nuvemCsvVazio() { return [[DB_SENTENCE], DB_HEADERS.slice()].map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
-function nuvemCaminho(id) { return id + '/BANCO.csv.gz'; }
+function nuvemCaminho(id) { return id + (_nuvem.geral && id === _nuvem.geral ? '/CAMADA.csv.gz' : '/BANCO.csv.gz'); }   // fix 1616: o dono também só guarda o que é dele
+async function nuvemTem(id) {   // os arquivos que a pessoa já tem; erro de verdade nunca passa por «não tem» (senão gravaria vazio por cima)
+  const { data, error } = await _nuvem.sb.storage.from('arvores').list(id); if (error) throw error;
+  return new Set((data || []).map(f => f.name));
+}
+async function nuvemBaixa(id) {   // o texto guardado de alguém ('' se ainda não guardou nada)
+  const c = nuvemCaminho(id); if (!(await nuvemTem(id)).has(c.split('/')[1])) return '';
+  const { data, error } = await _nuvem.sb.storage.from('arvores').download(c); if (error) throw error;
+  return await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+}
 function nuvemEsc(s) { return esc(String(s == null ? '' : s)).replace(/>/g, '&gt;'); }
 function nuvemLib() {
   if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
@@ -53945,13 +53955,14 @@ async function nuvemUsuarios() {
   if (error) { box.innerHTML = '<div class="usr-msg">' + nuvemEsc(error.message) + '</div>'; return; }
   _nuvem.perfis = data || [];
   await nuvemGeralDono();   // fix 1613
+  try { _nuvem.versao = await nuvemVersao(); } catch (e) { console.warn('versão', e); }   // fix 1616
   box.innerHTML = '';
   _nuvem.perfis.forEach(p => {
     const eu = p.id === _nuvem.eu.id, b = document.createElement('button'); b.type = 'button'; b.className = 'usr-estrela' + (eu ? ' eu' : '');
     const ini = String(p.nome || '?').trim().charAt(0).toUpperCase();
     b.innerHTML = '<span class="usr-av">' + (p.foto ? '<img src="' + nuvemEsc(p.foto) + '" alt="">' : nuvemEsc(ini)) + '</span>'
       + '<span class="usr-nome">' + nuvemEsc(p.nome) + (eu ? ' <i>você</i>' : '') + '</span>'
-      + '<span class="usr-info">' + (nuvemEhGeral(p) ? 'universo geral · ' : '') + (p.arvore_bytes ? 'árvore · ' + nuvemTamanho(p.arvore_bytes) + ' · ' + nuvemQuando(p.arvore_gravada) : 'árvore vazia') + '</span>';
+      + '<span class="usr-info">' + (nuvemEhGeral(p) ? 'universo geral' + (_nuvem.versao ? ' · atualizado ' + nuvemQuando(_nuvem.versao.quando) : '') : p.arvore_bytes ? 'árvore · ' + nuvemTamanho(p.arvore_bytes) + ' · ' + nuvemQuando(p.arvore_gravada) : 'árvore vazia') + '</span>';
     b.title = eu ? 'entrar na sua árvore' : 'ver a árvore de ' + p.nome + ' (só leitura; dá para copiar galhos para a sua)';
     b.onclick = () => nuvemAbre(p, b);
     if (eu) {   // fix 1602: na entrada, junto da sua estrela — reiniciar a jornada (apresentação + passeio)
@@ -53976,25 +53987,40 @@ function nuvemHash(str) {
   return 4294967296 * (2097151 & h2) + (h1 >>> 0);
 }
 function nuvemLinhas(t) { return String(t || '').split(/\r?\n/); }
+// fix 1616 — Gabriel: «eu quero um site atualizado sempre na hora, um site normal». O universo geral não é mais um arquivo que
+// alguém carrega: é publicado junto com o site (`versao.json` diz qual é o mais novo e onde está), CIFRADO (o repositório é
+// público; a chave mora em `universo_geral.chave`, que só quem entrou consegue ler). Toda árvore — a do dono também — é o geral +
+// a camada da pessoa (as linhas dela e as que ela tirou). O site confere a versão e se renova sozinho, no mesmo lugar da tela.
+const GERAL_VERSAO = 'versao.json', APP_VERSAO = +((/(\d+)\s*$/.exec(document.title) || [])[1] || 0);
 async function nuvemGeralDono() {
   if (_nuvem.geral !== undefined) return _nuvem.geral;
-  try { const { data } = await _nuvem.sb.from('universo_geral').select('dono').limit(1); _nuvem.geral = data && data[0] ? data[0].dono : null; }
-  catch (e) { _nuvem.geral = null; }
+  const { data, error } = await _nuvem.sb.from('universo_geral').select('*').limit(1);
+  if (error) throw error;
+  _nuvem.geral = data && data[0] ? data[0].dono : null; _nuvem.geralChave = data && data[0] ? data[0].chave || null : null;
   return _nuvem.geral;
 }
 function nuvemEhGeral(p) { return !!(p && _nuvem.geral && p.id === _nuvem.geral); }
-async function nuvemGeralTexto() {   // o texto do geral + o conjunto dos hashes das linhas (guardado enquanto não muda)
-  const g = (_nuvem.perfis || []).find(p => p.id === _nuvem.geral);
-  if (!g || !g.arvore_bytes) return null;
-  const c = _nuvem.geralCache;
-  if (c && c.gravada === g.arvore_gravada) return c;
-  const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemCaminho(g.id));
-  if (error) throw error;
-  const texto = await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).text();
+async function nuvemVersao() { const x = await fetch(GERAL_VERSAO + '?t=' + Date.now(), { cache: 'no-store' }); if (!x.ok) throw new Error('versão ' + x.status); return await x.json(); }
+async function nuvemGeralTexto(v) {   // o texto do geral + o conjunto dos hashes das linhas (guardado enquanto a versão não muda)
+  v = v || await nuvemVersao();
+  const c = _nuvem.geralCache; if (c && c.versao === v.geral) return c;
+  const x = await fetch(v.url); if (!x.ok) throw new Error('banco ' + x.status);
+  const b = new Uint8Array(await x.arrayBuffer()), k = Uint8Array.from(atob(_nuvem.geralChave || ''), ch => ch.charCodeAt(0));
+  const chave = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['decrypt']);
+  const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, chave, b.subarray(12));
+  const texto = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
   const H = new Set(); for (const l of nuvemLinhas(texto)) if (l) H.add(nuvemHash(l));
-  return (_nuvem.geralCache = { gravada: g.arvore_gravada, texto, H, nome: g.nome });
+  return (_nuvem.geralCache = { versao: v.geral, quando: v.quando, texto, H });
 }
-function nuvemJunta(G, camada) {   // o geral + as linhas da camada que ele não tem (sem cabeçalho e sem o caminho até Pessoas)
+// as linhas do geral que a pessoa tirou (ou trocou) na árvore dela: hashes, num arquivo ao lado da camada
+function nuvemTiradasCaminho(id) { return id + '/TIRADAS.json'; }
+async function nuvemTiradas(id) {
+  if (!(await nuvemTem(id)).has('TIRADAS.json')) return [];
+  const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemTiradasCaminho(id)); if (error) throw error;
+  return JSON.parse(await data.text());
+}
+function nuvemFaltam(csv) { const G = _nuvem.G, t = new Set(G.H); for (const l of nuvemLinhas(csv)) if (l) t.delete(nuvemHash(l)); return t; }
+function nuvemJunta(G, camada, tiradas) {   // o geral + as linhas da camada que ele não tem (sem cabeçalho e sem o caminho até Pessoas)
   const caminho = new Set(NUVEM_CAMINHO.map(c => c[0])), out = [];
   nuvemLinhas(camada).slice(2).forEach(l => {
     if (!l || G.H.has(nuvemHash(l))) return;
@@ -54002,45 +54028,48 @@ function nuvemJunta(G, camada) {   // o geral + as linhas da camada que ele não
     if (caminho.has(c[4]) && (c[5] === 'nasce' || (c[5] === 'tem' && /^era (antes|depois)$/.test(c[8])) || (c[5] === 'aparece' && c[6] === 'si'))) return;
     out.push(l);
   });
-  return G.texto.replace(/(\r?\n)*$/, '\r\n') + (out.length ? out.join('\r\n') + '\r\n' : '');
+  let base = G.texto;
+  if (tiradas && tiradas.length) { const T = new Set(tiradas); base = nuvemLinhas(base).filter((l, i) => i < 2 || !l || !T.has(nuvemHash(l))).join('\r\n'); }   // fix 1616
+  return base.replace(/(\r?\n)*$/, '\r\n') + (out.length ? out.join('\r\n') + '\r\n' : '');
 }
 function nuvemCamada(csv) {   // o que sobe de uma árvore que mora no geral: cabeçalho + só as linhas que não são do geral
-  const G = _nuvem.geralCache; if (!G) return csv;
+  const G = _nuvem.G; if (!G) return csv;   // fix 1616: o geral com que ESTA árvore foi aberta (o mais novo pode já ter chegado)
   const L = nuvemLinhas(csv), out = L.slice(0, 2);
   for (let i = 2; i < L.length; i++) if (L[i] && !G.H.has(nuvemHash(L[i]))) out.push(L[i]);
   return out.join('\r\n') + '\r\n';
 }
 // ── abrir a árvore de alguém ─────────────────────────────────────────
-async function nuvemAbre(p, bt) {
+async function nuvemAbre(p, bt, fica) {   // fica: fix 1616, renova sem sair do lugar (caminho e tempo)
   if (bt) { bt.classList.add('abrindo'); bt.querySelector('.usr-info').textContent = 'abrindo…'; }
   try {
     let texto = nuvemCsvVazio();
     await nuvemGeralDono();
-    const G = !nuvemEhGeral(p) && _nuvem.geral ? await nuvemGeralTexto() : null;   // fix 1613: mora no universo geral
-    if (p.arvore_bytes) {
-      const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemCaminho(p.id));
-      if (error) throw error;
-      texto = await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-    }
-    if (G) texto = nuvemJunta(G, texto);
-    _nuvem.camada = !!G; _nuvem.textoAberto = texto;
+    const G = _nuvem.geral ? await nuvemGeralTexto() : null;   // fix 1613: mora no universo geral
+    if (p.arvore_bytes) texto = (await nuvemBaixa(p.id)) || texto;
+    const tiradas = G ? await nuvemTiradas(p.id) : [];
+    if (G) texto = nuvemJunta(G, texto, tiradas);
+    if (fica && _nuvem.arvore !== p) return;   // trocou de árvore enquanto o novo chegava
+    _nuvem.tiradas = tiradas; _nuvem.nasceFaltando = null;
+    _nuvem.camada = !!G; _nuvem.G = G; _nuvem.textoAberto = texto;
     _nuvem.arvore = p; _nuvem.soLeitura = p.id !== _nuvem.eu.id; _nuvem.ultimaGravada = p.arvore_gravada || null;
     document.body.classList.toggle('arvore-alheia', _nuvem.soLeitura);
     nuvemFechaTelas();
     stack = [stack[0]];
     await recarregaDoTexto(texto, { semEspelho: true });
-    _bancoAberto = true;
+    _bancoAberto = true; _nuvem.aberta = G ? G.versao : null;
+    if (fica) { const pth = fica.ids.slice().reverse().map(id => findPathById(stack[0], id)).find(x => x && x.length);
+      if (pth) { stack = pth; currentTime = fica.agora ? enterTimeFor(cur()) : fica.tempo; smartFrameView(); renderTicks(); render('in'); } }
     updateDbStatus(_nuvem.soLeitura ? 'nuvem-leitura' : 'nuvem-ok');
     nuvemBarra(true);
     if (!_nuvem.soLeitura) nuvemGaranteEu().then(nuvemIntroTalvez).catch(e => console.warn('pessoa do usuário', e));   // fix 1600
-    if (nuvemEhGeral(p) && !_nuvem.soLeitura) {   // fix 1613: o geral gravado na forma em que o app escreve (senão o hash não bate)
-      const t0 = texto; let n = 0; const ve = () => { if (_nuvem.arvore !== p) return;
-        if (_csvSinc == null) { if (++n < 120) setTimeout(ve, 1000); return; }
-        if (_csvSinc !== t0 && _nuvem.fila == null) nuvemAgenda(_csvSinc); };
+    if (G && !_nuvem.soLeitura) {   // fix 1616: o que some só por o app reescrever o texto não conta como tirado pela pessoa
+      const ve = () => { if (_nuvem.arvore !== p || _nuvem.aberta !== G.versao) return;
+        if (_csvSinc == null) { setTimeout(ve, 1000); return; }
+        if (_nuvem.nasceFaltando == null) { const T = new Set(tiradas); _nuvem.nasceFaltando = new Set([...nuvemFaltam(_csvSinc)].filter(h => !T.has(h))); } };
       setTimeout(ve, 3000);
     }
   } catch (e) {
-    console.warn('abrir árvore', e);
+    console.warn('abrir árvore', e); if (fica) throw e;
     if (bt) { bt.classList.remove('abrindo'); bt.querySelector('.usr-info').textContent = 'não abriu: ' + (e && e.message || e); }
   }
 }
@@ -54060,10 +54089,16 @@ async function nuvemGrava() {
     const gz = await new Response(new Blob([sobe]).stream().pipeThrough(new CompressionStream('gzip'))).blob();
     const { error } = await _nuvem.sb.storage.from('arvores').upload(nuvemCaminho(_nuvem.eu.id), gz, { upsert: true, contentType: 'application/gzip', cacheControl: '0' });
     if (error) throw error;
+    if (_nuvem.camada && _nuvem.nasceFaltando) {   // fix 1616: as linhas do geral que a pessoa tirou ou trocou
+      const t = [...nuvemFaltam(csv)].filter(h => !_nuvem.nasceFaltando.has(h));
+      const antes = _nuvem.tiradas || [], G = _nuvem.G; antes.forEach(h => { if (!G.H.has(h)) t.push(h); });
+      if (t.length !== antes.length || t.some(h => !antes.includes(h))) {
+        const z = await _nuvem.sb.storage.from('arvores').upload(nuvemTiradasCaminho(_nuvem.eu.id), new Blob([JSON.stringify(t)], { type: 'application/json' }), { upsert: true, contentType: 'application/json', cacheControl: '0' });
+        if (z.error) throw z.error; _nuvem.tiradas = t; }
+    }
     const agora = new Date().toISOString();
     await _nuvem.sb.from('perfis').update({ arvore_bytes: gz.size, arvore_gravada: agora }).eq('id', _nuvem.eu.id);
     _nuvem.arvore.arvore_bytes = gz.size; _nuvem.arvore.arvore_gravada = agora; _nuvem.ultimaGravada = agora;
-    if (nuvemEhGeral(_nuvem.arvore)) _nuvem.geralCache = null;
     _csvSinc = csv;
     updateDbStatus(_nuvem.fila == null ? 'nuvem-ok' : 'nuvem-gravando'); flashSaved();
   } catch (e) {
@@ -54079,6 +54114,42 @@ async function nuvemDescarrega() {   // antes de trocar de árvore/sair: o que f
   for (let i = 0; i < 60 && _nuvem.gravando; i++) await new Promise(r => setTimeout(r, 250));
   if (_nuvem.fila != null) await nuvemGrava();
 }
+// fix 1616 — o site sempre atualizado: de minuto em minuto (e ao voltar para a aba) confere a versão. Chegou coisa nova → um aviso
+// discreto; a tela se renova sozinha quando a pessoa está parada (20 s) ou noutra aba, ou na hora se ela clicar no aviso.
+let _novoToque = Date.now();
+['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(k => addEventListener(k, () => { _novoToque = Date.now(); }, { passive: true, capture: true }));
+function nuvemNovoAviso(txt) {
+  let a = document.getElementById('nuvem-novo');
+  if (!txt) { if (a) a.remove(); return; }
+  if (!a) { a = document.createElement('button'); a.type = 'button'; a.id = 'nuvem-novo'; a.className = 'usr-ok'; a.onclick = () => nuvemRenova(true); document.body.appendChild(a); }
+  a.textContent = txt;
+}
+async function nuvemConfere() {
+  if (!_nuvem.ativo || !_nuvem.eu || _nuvem.renovando) return;
+  let v; try { v = await nuvemVersao(); } catch (e) { return; }
+  _nuvem.versao = v;
+  const app = v.app > APP_VERSAO, dados = !!(_nuvem.arvore && _nuvem.aberta && v.geral !== _nuvem.aberta);
+  if (app || dados) { if (!_nuvem.renovaFalhou || _nuvem.renovaFalhou !== v.geral) nuvemNovoAviso('✦ chegou novidade — atualizar'); } else nuvemNovoAviso('');
+}
+async function nuvemRenova(ja) {
+  const v = _nuvem.versao; if (!v || _nuvem.renovando || !document.getElementById('nuvem-novo')) return;
+  const telas = document.body.classList.contains('usr-on');
+  if (!ja && (_nuvem.renovaFalhou === v.geral || (!document.hidden && Date.now() - _novoToque < 20000) || telas || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)))) return;
+  _nuvem.renovando = true; nuvemNovoAviso('✦ atualizando…');
+  try {
+    await nuvemDescarrega();
+    if (_nuvem.fila != null) throw new Error('ainda há mudança por gravar');
+    if (v.app > APP_VERSAO) { location.reload(); return; }
+    await nuvemGeralTexto(v);   // baixa antes; a tela só troca com tudo na mão
+    await nuvemDescarrega();
+    const agora = Math.abs(currentTime - effectiveNow()) < 1e-3;
+    await nuvemAbre(_nuvem.arvore, null, { ids: stack.map(n => n.id), tempo: currentTime, agora });
+    nuvemNovoAviso('');
+  } catch (e) { console.warn('renovar', e); _nuvem.renovaFalhou = v.geral; nuvemNovoAviso('não deu para atualizar — tentar de novo'); }
+  finally { _nuvem.renovando = false; }
+}
+setInterval(nuvemConfere, 60000); setInterval(() => nuvemRenova(false), 5000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) nuvemConfere(); });
 addEventListener('beforeunload', e => { if (nuvemMinha() && (_nuvem.fila != null || _nuvem.gravando || _pendingCsv != null)) { e.preventDefault(); e.returnValue = ''; } });
 // a primeira vez: trazer um BANCO.csv.gz do computador para a minha árvore
 function nuvemTraz() {
@@ -54086,7 +54157,7 @@ function nuvemTraz() {
   inp.onchange = async () => { const f = inp.files[0]; if (!f || !nuvemMinha()) return;
     const texto = await textoDoArquivo(f); if (!texto.trim()) return;
     await recarregaDoTexto(texto, { semEspelho: true }); _bancoAberto = true;
-    _nuvem.fila = texto; await nuvemGrava(); nuvemBarra(true); };
+    _nuvem.fila = _nuvem.camada ? buildDbCsv() : texto; await nuvemGrava(); nuvemBarra(true); };
   inp.click();
 }
 // ── galhos: copiar da árvore alheia, colar na minha ──────────────────
@@ -54136,13 +54207,9 @@ async function nuvemPega() {
   const linhas = out.map(r => r.map(csvCell).join(','));
   const eu = (_nuvem.perfis || []).find(p => p.id === _nuvem.eu.id) || { id: _nuvem.eu.id };
   await nuvemGeralDono();
-  const souGeral = nuvemEhGeral(eu), G = souGeral ? null : await nuvemGeralTexto();
+  const G = _nuvem.geral ? await nuvemGeralTexto() : null;
   let base = nuvemCsvVazio();
-  if (eu.arvore_bytes) {
-    const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemCaminho(eu.id));
-    if (error) throw error;
-    base = await new Response(data.stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  }
+  if (eu.arvore_bytes) base = (await nuvemBaixa(eu.id)) || base;
   const tem = new Set(); for (const l of nuvemLinhas(base)) if (l) tem.add(nuvemHash(l));
   // degrau do caminho que eu já tenho (na minha árvore ou no geral) não entra de novo
   const jaTenho = id => { const k = ',' + csvCell(id) + ',' + VERBO_EXISTENCIA + ','; return base.includes(k) || !!(G && G.texto.includes(k)); };
@@ -54157,7 +54224,7 @@ async function nuvemPega() {
   if (error) throw error;
   const agora = new Date().toISOString();
   await _nuvem.sb.from('perfis').update({ arvore_bytes: gz.size, arvore_gravada: agora }).eq('id', eu.id);
-  eu.arvore_bytes = gz.size; eu.arvore_gravada = agora; if (souGeral) _nuvem.geralCache = null;
+  eu.arvore_bytes = gz.size; eu.arvore_gravada = agora;
   return { ok: true, msg: '✓ «' + (X.name || X.id) + '» foi para a sua árvore' };
 }
 function nuvemPegaBt(el, aviso) {
@@ -54263,8 +54330,7 @@ async function nuvemMenuAcao(n, el) {
     msg('preparando…');
     try {
       if (nuvemMinha()) await nuvemDescarrega();
-      const { data, error } = await _nuvem.sb.storage.from('arvores').download(nuvemCaminho(_nuvem.arvore.id));
-      if (error) throw error;
+      const data = await new Response(new Blob([buildDbCsv()]).stream().pipeThrough(new CompressionStream('gzip'))).blob();   // fix 1616: a árvore inteira, como está na tela
       const u = URL.createObjectURL(data), l = document.createElement('a'); l.href = u; l.download = 'BANCO.csv.gz'; document.body.appendChild(l); l.click(); l.remove();
       setTimeout(() => URL.revokeObjectURL(u), 4000); msg('');
     } catch (e) { msg('não consegui baixar: ' + (e && e.message || e)); }
