@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conjuntos · 1617</title>
+<title>Conjuntos · 1619</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20160%20160%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2319223b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d1324%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2234%22%20fill%3D%22url%28%23fg%29%22/%3E%3Cline%20x1%3D%2222%22%20y1%3D%22106%22%20x2%3D%22138%22%20y2%3D%22106%22%20stroke%3D%22%238ea0c9%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.4%22%20fill%3D%22%23b9c3dd%22%20opacity%3D%22.75%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2262%22%20r%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2276%22%20r%3D%2230%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222%22%20opacity%3D%220.7%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2288%22%20r%3D%2218%22%20fill%3D%22none%22%20stroke%3D%22%23b9c3dd%22%20stroke-width%3D%222.2%22/%3E%3Cpolygon%20points%3D%2280.0%2C79.0%2082.6%2C85.4%2089.5%2C85.9%2084.3%2C90.4%2085.9%2C97.1%2080.0%2C93.5%2074.1%2C97.1%2075.7%2C90.4%2070.5%2C85.9%2077.4%2C85.4%22%20fill%3D%22%23cfa64f%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22106%22%20r%3D%223.8%22%20fill%3D%22%239cc7ad%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22DM%20Mono%2C%20monospace%22%20font-weight%3D%22500%22%20font-size%3D%2222%22%20letter-spacing%3D%226%22%20fill%3D%22%23eef1f8%22%3EEVO%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -449,6 +449,15 @@ body.no-tudo #db-tools #db-status-mini { display: none; }
 #ceu-tudo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #ceu-tudo .ceu-titulo { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-family: var(--font-mono);
   font-size: 13px; letter-spacing: .5em; text-transform: uppercase; color: rgba(220,225,255,.35); pointer-events: none; }
+/* fix 1619: no Tudo de outra pessoa, o título diz de quem é (foto + «Tudo de Fulano» + visitando) */
+#ceu-tudo .ceu-titulo.alheio { top: 14px; display: flex; justify-content: center; align-items: center; gap: 12px; letter-spacing: normal; text-transform: none; padding: 0 190px; }
+#ceu-tudo .ceu-titulo.alheio .ct-av { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font: 700 20px/1 var(--font-mono); color: #1b1f3a;
+  background: radial-gradient(circle at 40% 35%, #f2f6ff, #9db6ff 60%, #6d8bea); border: 2px solid rgba(140,170,255,.95); box-shadow: 0 0 14px rgba(140,170,255,.45); }
+#ceu-tudo .ceu-titulo.alheio .ct-av img { width: 100%; height: 100%; object-fit: cover; }
+#ceu-tudo .ceu-titulo.alheio .ct-tx { min-width: 0; text-align: left; }
+#ceu-tudo .ceu-titulo.alheio b { display: block; font-size: 20px; line-height: 1.25; color: #eef1ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ceu-tudo .ceu-titulo.alheio small { display: block; font-size: 12px; line-height: 1.3; color: #b4c6ff; }
+@media (max-width: 700px) { #ceu-tudo .ceu-titulo.alheio { top: 50px; padding: 0 16px; } }
 .ceu-estrela { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;
   gap: 8px; cursor: pointer; background: none; border: 0; padding: 6px; color: #e8ebff; font-family: var(--font-mono); }
 .ceu-estrela .ceu-nucleo { width: var(--r); height: var(--r); border-radius: 50%;
@@ -40860,6 +40869,16 @@ function ceuFundo(cv) {
     g.beginPath(); g.arc(rnd() * W, rnd() * H, r, 0, 7); g.fill();
   }
 }
+// fix 1619 — Gabriel: «deixar claro que estou vendo o Tudo do perfil do Kadu»: na árvore de outra pessoa o título leva a foto e o nome dela
+function ceuTitulo() {
+  const t = document.querySelector('#ceu-tudo .ceu-titulo'); if (!t) return;
+  const nome = stack[0].name || 'Tudo', p = _nuvem && _nuvem.ativo && _nuvem.soLeitura ? _nuvem.arvore : null;
+  t.classList.toggle('alheio', !!p);
+  if (!p) { t.textContent = nome; return; }
+  const dono = p.nome || 'outra pessoa';
+  t.innerHTML = '<span class="ct-av">' + (p.foto ? '<img src="' + nuvemEsc(p.foto) + '" alt="">' : nuvemEsc(dono.trim().charAt(0).toUpperCase())) + '</span>'
+    + '<span class="ct-tx"><b>' + nuvemEsc(nome + ' de ' + dono) + '</b><small>você está visitando · só leitura</small></span>';
+}
 function ceuTudoDesenha() {
   let ceu = document.getElementById('ceu-tudo');
   if (!ceu) {
@@ -40874,7 +40893,7 @@ function ceuTudoDesenha() {
   }
   ceuFundo(ceu.querySelector('canvas'));
   const tudo = stack[0];
-  ceu.querySelector('.ceu-titulo').textContent = tudo.name || 'Tudo';
+  ceuTitulo();
   const box = ceu.querySelector('.ceu-estrelas'); box.innerHTML = '';
   const W = innerWidth, H = innerHeight;
   const filhos = tudo.children || [];
@@ -54283,6 +54302,7 @@ function nuvemCanto() {
       else { bt.innerHTML = bt._orig.html; bt.title = bt._orig.title; } }
   }
   const c0 = document.getElementById('usr-canto'); if (c0) c0.hidden = true;
+  ceuTitulo();   // fix 1619
   // fix 1607 — Gabriel: «coloque o logo mais pro canto superior direito, clicando nele vai pra página inicial onde estão os
   // usuários»: o logo EVO mora no canto de cima à direita (ao lado do avatar) e leva aos usuários
   const lg = document.getElementById('evo-canto');
